@@ -1,0 +1,48 @@
+.ev-garantii-card { display: grid; gap: var(--ev-space-sm-plus); padding: var(--ev-garantii-card-pad); border-radius: var(--ev-garantii-card-radius); background: var(--ev-page-glass); box-shadow: var(--ev-page-glass-line); -webkit-backdrop-filter: var(--ev-page-glass-blur); backdrop-filter: var(--ev-page-glass-blur); }
+.ev-garantii-card__num { font-size: var(--ev-garantii-num); line-height: 1; font-weight: var(--ev-font-weight-semibold); letter-spacing: var(--ev-garantii-num-tracking); }
+.ev-garantii-card__t { font-size: var(--ev-garantii-t); line-height: var(--ev-catalog-name-leading); font-weight: var(--ev-font-weight-heavy); letter-spacing: var(--ev-garantii-t-tracking); }
+.ev-garantii-card__p { margin: 0; font-size: var(--ev-text-small-size); line-height: var(--ev-text-body-leading); color: var(--ev-garantii-p-color); }
+.ev-garantii-card__note { display: flex; align-items: center; gap: var(--ev-space-md); margin-top: var(--ev-space-sm-plus); padding: var(--ev-space-sm-plus) var(--ev-space-md-plus) var(--ev-space-sm-plus) var(--ev-space-sm-plus); border-radius: var(--ev-radius-lg); background: var(--ev-color-bg-card); color: var(--ev-color-text); }
+.ev-garantii-card__note-ico { display: grid; place-items: center; width: var(--ev-garantii-note-ico); height: var(--ev-garantii-note-ico); flex: none; border-radius: var(--ev-garantii-note-ico-radius); background: var(--ev-garantii-note-ico-bg); color: var(--ev-color-text-on-dark); }
+.ev-garantii-card__note-svg { width: var(--ev-icon-m); height: var(--ev-icon-m); fill: currentColor; }
+.ev-garantii-card__note-t { display: grid; }
+.ev-garantii-card__note-b { font-size: var(--ev-text-small-size); line-height: var(--ev-catalog-name-leading); font-weight: var(--ev-font-weight-heavy); }
+.ev-garantii-card__note-s { font-size: var(--ev-text-micro-size); line-height: var(--ev-catalog-name-leading); color: var(--ev-garantii-note-muted); }
+.ev-garantii-card__ok { display: grid; place-items: center; width: var(--ev-garantii-ok); height: var(--ev-garantii-ok); margin-left: auto; flex: none; border-radius: var(--ev-radius-round); background: var(--ev-garantii-ok-bg); color: var(--ev-garantii-ok-ink); }
+.ev-garantii-card__ok-svg { width: var(--ev-icon-s); height: var(--ev-icon-s); fill: none; stroke: currentColor; }
+
+.ev-garantii-yn__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ev-space-md); }
+.ev-garantii-yn { padding: var(--ev-space-3xl); }
+.ev-garantii-yn__list { display: grid; gap: var(--ev-space-md-plus); margin: var(--ev-space-sm) 0 0; padding: 0; list-style: none; }
+.ev-garantii-yn__li { display: grid; grid-template-columns: var(--ev-garantii-yn-ico) minmax(0, 1fr); align-items: start; gap: var(--ev-space-md); font-size: var(--ev-text-body-s-size); line-height: var(--ev-garantii-yn-leading); }
+.ev-garantii-yn__ico { display: grid; place-items: center; width: var(--ev-garantii-yn-ico); height: var(--ev-garantii-yn-ico); border-radius: var(--ev-radius-round); background: var(--ev-garantii-ok-bg); color: var(--ev-garantii-ok-ink); }
+.ev-garantii-yn__ico_no { background: var(--ev-color-bg-muted); color: var(--ev-garantii-no-ink); }
+.ev-garantii-yn__svg { width: var(--ev-icon-s); height: var(--ev-icon-s); fill: none; stroke: currentColor; }
+
+@media (max-width: 992px) {
+  .ev-garantii-card { grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: var(--ev-space-xs) var(--ev-space-3xl); }
+  .ev-garantii-card__num { grid-column: 1; grid-row: 1; }
+  .ev-garantii-card__t { grid-column: 1; grid-row: 2; align-self: start; }
+  .ev-garantii-card__p { grid-column: 2; grid-row: 1; }
+  .ev-garantii-card__note { grid-column: 2; grid-row: 2; margin-top: var(--ev-space-sm); }
+}
+@media (max-width: 767px) {
+  .ev-garantii-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--ev-space-sm-plus); }
+  .ev-garantii-card__num, .ev-garantii-card__t, .ev-garantii-card__p, .ev-garantii-card__note { grid-column: auto; grid-row: auto; }
+  .ev-garantii-card__note { margin-top: var(--ev-space-sm-plus); }
+  .ev-garantii-yn__grid { grid-template-columns: minmax(0, 1fr); gap: var(--ev-space-sm); }
+  .ev-garantii-yn { padding: var(--ev-icard-pad); }
+  .ev-garantii-yn__li { font-size: var(--ev-text-small-size); }
+  .ev-tbl { margin-inline: calc(-1 * var(--ev-layout-gutter-card)); overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+  .ev-tbl__table, .ev-tbl__body { display: block; }
+  .ev-tbl__head { display: none; }
+  .ev-tbl__body { display: grid; grid-auto-flow: column; grid-auto-columns: var(--ev-garantii-tr); gap: var(--ev-space-sm-plus); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ev-layout-gutter-card); padding: 0 var(--ev-layout-gutter-card) var(--ev-space-4xl); scrollbar-width: none; }
+  .ev-tbl__body::-webkit-scrollbar { display: none; }
+  .ev-tbl__tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: var(--ev-space-md) var(--ev-space-sm-plus); padding: var(--ev-space-xl) var(--ev-tbl-td-pad); border-radius: var(--ev-garantii-card-radius); background: var(--ev-color-bg-card); box-shadow: var(--ev-catalog-tile-shadow); scroll-snap-align: start; }
+  .ev-tbl__td { display: grid; gap: var(--ev-space-3xs); padding: 0; border: 0; font-size: var(--ev-text-small-size); font-weight: var(--ev-font-weight-semibold); }
+  .ev-tbl__td::before { content: attr(data-label); font-size: var(--ev-text-micro-size); font-weight: var(--ev-font-weight-regular); color: var(--ev-color-text-secondary); }
+  .ev-tbl__td_head { grid-column: 1 / -1; font-size: var(--ev-text-input-size); font-weight: var(--ev-font-weight-heavy); }
+  .ev-tbl__td_head::before { content: none; }
+  .ev-tbl__nav { display: flex; margin-top: 0; }
+  .ev-tbl__nav[hidden] { display: none; }
+}

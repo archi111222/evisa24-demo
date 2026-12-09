@@ -1,0 +1,45 @@
+.ev-kont__big { color: var(--ev-color-text); font-size: var(--ev-kont-big); line-height: var(--ev-kont-big-leading); font-weight: var(--ev-font-weight-heavy); text-decoration: none; transition: color var(--ev-duration-base) var(--ev-ease); }
+.ev-kont__p { font-size: var(--ev-text-body-s-size); }
+.ev-kont__list { display: grid; gap: var(--ev-space-sm-plus); margin: var(--ev-space-3xs) 0 0; padding: var(--ev-space-md-plus) 0 0; border-top: 1px solid var(--ev-catalog-line); list-style: none; }
+.ev-kont__li { display: flex; justify-content: space-between; gap: var(--ev-space-md); font-size: var(--ev-text-small-size); line-height: var(--ev-text-body-leading); }
+.ev-kont__k { color: var(--ev-color-text-secondary); }
+.ev-kont__v { font-weight: var(--ev-font-weight-semibold); }
+.ev-kont__msg { margin-top: var(--ev-space-2xs); }
+@media (hover: hover) {
+  .ev-kont__big:hover { color: var(--ev-color-link); }
+}
+@media (max-width: 992px) {
+  .ev-kont { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "call mail" "msgr msgr"; }
+  .ev-kont__card { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--ev-space-lg); }
+  .ev-kont__card .ev-icard__ico { margin: 0; }
+  .ev-kont__card > :not(.ev-icard__ico):not(.ev-icard__t) { grid-column: 1 / -1; }
+  .ev-kont__card_call { grid-area: call; }
+  .ev-kont__card_mail { grid-area: mail; }
+  .ev-kont__card_msgr { grid-area: msgr; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ev-kont__card.ev-kont__card_msgr .ev-kont__msg { grid-column: 3; grid-row: 1; margin: 0; }
+  .ev-kont__p { font-size: var(--ev-text-small-size); }
+  .ev-kont__big { margin-top: var(--ev-space-sm); }
+  .ev-kont__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ev-space-lg); padding-top: var(--ev-space-lg); }
+  .ev-kont__li { display: grid; justify-content: start; gap: 0; }
+  .ev-kont__v { font-size: var(--ev-text-body-s-size); font-weight: var(--ev-font-weight-bold); }
+  .ev-kont__msg .ev-msg__btn_main { width: var(--ev-btn-height-l); padding: 0; font-size: 0; }
+}
+@media (max-width: 767px) {
+  .ev-kont { grid-template-columns: minmax(0, 1fr); grid-template-areas: "call" "msgr" "mail"; }
+  .ev-kont__card, .ev-kont__card_msgr { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ev-kont__card.ev-kont__card_msgr .ev-kont__msg { grid-column: auto; grid-row: auto; margin-top: var(--ev-space-xs); }
+  .ev-kont__p { font-size: var(--ev-text-body-s-size); }
+  .ev-kont__big { margin-top: 0; }
+  .ev-kont__list { grid-template-columns: minmax(0, 1fr); gap: var(--ev-space-sm-plus); padding-top: var(--ev-space-md-plus); }
+  .ev-kont__li { display: flex; justify-content: space-between; gap: var(--ev-space-md); }
+  .ev-kont__v { font-size: var(--ev-text-small-size); font-weight: var(--ev-font-weight-semibold); }
+  .ev-kont__msg .ev-msg__btn_main { width: auto; padding: 0 var(--ev-space-md-plus); font-size: inherit; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-kont__big { transition: none; }
+}
+@media (max-width: 767px) {
+  .ev-kont__msg .ev-msg { flex-wrap: nowrap; }
+  .ev-kont__msg .ev-msg__btn { min-width: var(--ev-kont-msg-h); height: var(--ev-kont-msg-h); }
+  .ev-kont__msg .ev-msg__btn_main { flex: 1; }
+}

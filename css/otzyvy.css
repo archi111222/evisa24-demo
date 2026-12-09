@@ -1,0 +1,70 @@
+.ev-otz__br { display: inline; }
+
+.ev-otz-rates { display: flex; flex-wrap: wrap; gap: var(--ev-otz-rates-gap); margin: var(--ev-otz-rates-top) 0 0; padding: 0; list-style: none; }
+.ev-otz-rates__item { display: flex; align-items: center; gap: var(--ev-space-sm); height: var(--ev-otz-rates-h); padding: 0 var(--ev-space-md-plus) 0 var(--ev-space-md); border-radius: var(--ev-radius-sm); background: var(--ev-page-glass); box-shadow: var(--ev-page-glass-line); font-size: var(--ev-otz-rates-font); font-weight: var(--ev-font-weight-bold); }
+.ev-otz-rates__logo { width: var(--ev-icon-m); height: var(--ev-icon-m); }
+.ev-otz-rates__stars { display: flex; gap: var(--ev-space-3xs); color: var(--ev-color-stars); }
+.ev-otz-rates__star { width: var(--ev-otz-star-s); height: var(--ev-otz-star-s); fill: currentColor; }
+
+.ev-otz__filter { display: flex; flex-wrap: wrap; gap: var(--ev-space-xs); margin-bottom: var(--ev-space-3xl); }
+.ev-otz__f { display: flex; align-items: center; gap: var(--ev-space-sm); height: var(--ev-offices-tab-h); padding: 0 var(--ev-space-lg); border: 0; border-radius: var(--ev-radius-sm); background: var(--ev-color-bg-card); box-shadow: var(--ev-shadow-tab); color: var(--ev-color-text); font-family: var(--ev-font-family); font-size: var(--ev-offices-tab-font); font-weight: var(--ev-font-weight-bold); cursor: pointer; transition: color var(--ev-duration-base) var(--ev-ease), background-color var(--ev-duration-base) var(--ev-ease); }
+.ev-otz__f[aria-pressed="true"] { background: var(--ev-color-bg-dark); box-shadow: none; color: var(--ev-color-text-on-dark); }
+.ev-otz__f:focus-visible { outline: var(--ev-focus-ring-width) solid var(--ev-color-focus); outline-offset: var(--ev-focus-ring-offset); }
+.ev-otz__f-logo { width: var(--ev-catalog-search-ico); height: var(--ev-catalog-search-ico); }
+
+.ev-otz__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ev-space-md); margin: 0; padding: 0; list-style: none; }
+.ev-otz__item { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--ev-space-md); min-height: var(--ev-otz-min); padding: var(--ev-otz-pad); border-radius: var(--ev-radius-xl); background: var(--ev-color-bg-card); box-shadow: var(--ev-catalog-tile-shadow); }
+.ev-otz__item[hidden] { display: none; }
+.ev-otz__item_skel::after { content: ""; }
+.ev-otz__head { display: flex; align-items: center; gap: var(--ev-space-md); }
+.ev-otz__ava { width: var(--ev-otz-ava); height: var(--ev-otz-ava); font-size: var(--ev-otz-ava-font); font-weight: var(--ev-font-weight-heavy); }
+.ev-otz__item_skel .ev-otz__ava { border-radius: var(--ev-radius-round); background: var(--ev-color-bg-muted); }
+.ev-otz__who { display: grid; }
+.ev-otz__name { font-size: var(--ev-text-body-s-size); line-height: var(--ev-text-body-leading); font-weight: var(--ev-font-weight-bold); }
+.ev-otz__date { font-size: var(--ev-text-caption-size); line-height: var(--ev-text-body-leading); color: var(--ev-color-text-secondary); }
+.ev-otz__stars .ev-review__star { width: var(--ev-otz-star); height: var(--ev-otz-star); }
+.ev-otz__text { margin: 0; font-size: var(--ev-text-body-s-size); line-height: var(--ev-otz-text-leading); }
+.ev-otz__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--ev-space-md); padding-top: var(--ev-space-md-plus); border-top: 1px solid var(--ev-catalog-line); }
+.ev-otz__src { display: flex; align-items: center; gap: var(--ev-space-sm); font-size: var(--ev-text-caption-size); font-weight: var(--ev-font-weight-semibold); color: var(--ev-color-text-secondary); }
+.ev-otz__src-t { display: none; }
+.ev-otz__logo { width: var(--ev-icon-m); height: var(--ev-icon-m); }
+.ev-otz__more { display: flex; align-items: center; gap: var(--ev-space-2xs); color: var(--ev-color-text); font-size: var(--ev-text-small-size); font-weight: var(--ev-font-weight-bold); text-decoration: none; transition: color var(--ev-duration-base) var(--ev-ease); }
+.ev-otz__more_off { color: var(--ev-otz-off); }
+.ev-otz__more-ico { width: var(--ev-icon-s); height: var(--ev-icon-s); fill: none; stroke: var(--ev-color-link); }
+.ev-otz__who .ev-otz__bar { width: var(--ev-otz-bar-name); }
+.ev-otz__who .ev-otz__bar_date { width: var(--ev-otz-bar-date); margin-top: var(--ev-space-sm); }
+.ev-otz__lines { display: grid; align-content: start; gap: var(--ev-space-md); padding-top: var(--ev-space-2xs); }
+.ev-otz__bar { display: block; height: var(--ev-otz-bar-h); border-radius: var(--ev-otz-bar-r); background: var(--ev-color-bg-muted); }
+.ev-otz__lines .ev-otz__bar:nth-child(2) { width: 94%; }
+.ev-otz__lines .ev-otz__bar:nth-child(3) { width: 86%; }
+.ev-otz__lines .ev-otz__bar:nth-child(4) { width: 90%; }
+.ev-otz__lines .ev-otz__bar:nth-child(5) { width: 54%; }
+@media (hover: hover) {
+  .ev-otz__f:not([aria-pressed="true"]):hover, .ev-otz__more:not(.ev-otz__more_off):hover { color: var(--ev-color-link); }
+}
+@container ev-site (max-width: 1180px) {
+  .ev-otz__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 992px) {
+  .ev-otz__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .ev-otz__br { display: none; }
+  .ev-otz__filter { margin-bottom: var(--ev-space-xl); }
+  .ev-otz__f { padding: 0 var(--ev-space-sm-plus); }
+  .ev-otz__grid { grid-template-columns: minmax(0, 1fr); gap: var(--ev-space-sm); }
+  .ev-otz__src-t { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-otz__f, .ev-otz__more { transition: none; }
+}
+
+.ev-otz__item:nth-child(n+13) { display: none; }
+.ev-otz__text { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.ev-otz__item .ev-otz__ava { background: var(--ev-otz-ava-1); }
+.ev-otz__item:nth-child(3n+2) .ev-otz__ava { background: var(--ev-otz-ava-2); }
+.ev-otz__item:nth-child(3n+3) .ev-otz__ava { background: var(--ev-otz-ava-3); }
+.ev-otz__item_skel .ev-otz__ava, .ev-otz__item_skel:nth-child(n) .ev-otz__ava { background: var(--ev-color-bg-muted); }
+@media (max-width: 767px) {
+  .ev-otz__item:nth-child(n+9) { display: none; }
+}

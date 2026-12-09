@@ -1,0 +1,1108 @@
+:root {
+
+  --ev-color-ink-900: #1E1A33;
+  --ev-color-ink-600: #5A5670;
+  --ev-color-ink-500: #8A87A0;
+  --ev-color-ink-400: #A09DB0;
+  --ev-color-ink-300: #C8C5D6;
+  --ev-color-ink-200: #E4E2EC;
+  --ev-color-ink-100: #F4F3F8;
+  --ev-color-white: #FFFFFF;
+  --ev-color-violet-500: #6E4FF6;
+  --ev-color-violet-100: #EFEBFF;
+  --ev-color-mint-300: #74E8BF;
+  --ev-color-mint-500: #3FD3A0;
+  --ev-color-mint-600: #22BE89;
+  --ev-color-mint-700: #13895F;
+  --ev-color-mint-950: #0F2A20;
+  --ev-color-red-500: #E5484D;
+  --ev-color-red-300: #FF7A7A;
+
+  --ev-font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ev-font-weight-regular: 400;
+  --ev-font-weight-medium: 500;
+  --ev-font-weight-semibold: 600;
+  --ev-font-weight-bold: 700;
+  --ev-font-weight-heavy: 800;
+
+  --ev-space-3xs: 2px;
+  --ev-space-2xs: 4px;
+  --ev-space-xs: 6px;
+  --ev-space-sm: 8px;
+  --ev-space-sm-plus: 10px;
+  --ev-space-md: 12px;
+  --ev-space-md-plus: 14px;
+  --ev-space-lg: 16px;
+  --ev-space-xl: 20px;
+  --ev-space-2xl: 24px;
+  --ev-space-3xl: 28px;
+  --ev-space-4xl: 32px;
+  --ev-space-5xl: 40px;
+  --ev-space-6xl: 48px;
+  --ev-space-7xl: 56px;
+  --ev-space-8xl: 64px;
+  --ev-space-9xl: 72px;
+  --ev-space-10xl: 96px;
+
+  --ev-radius-xs: 8px;
+  --ev-radius-sm: 12px;
+  --ev-radius-md: 14px;
+  --ev-radius-lg: 16px;
+  --ev-radius-xl: 24px;
+  --ev-radius-2xl: 28px;
+  --ev-radius-3xl: 32px;
+
+  --ev-duration-200: 0.2s;
+  --ev-duration-350: 0.35s;
+  --ev-duration-400: 0.4s;
+
+  --ev-layout-container: 1200px;
+  --ev-layout-gutter: clamp(16px, 32px - (100vw - 1200px) / 2, 32px);
+  --ev-layout-gutter-card: var(--ev-space-lg);
+  --ev-layout-gutter-edge: var(--ev-layout-gutter);
+  --ev-space-section: var(--ev-space-9xl);
+  --ev-space-plates: var(--ev-space-sm);
+  --ev-space-before-final: var(--ev-space-10xl);
+  --ev-space-stack-xs: var(--ev-space-2xs);
+  --ev-space-stack-sm: var(--ev-space-sm);
+  --ev-space-stack-md: var(--ev-space-md);
+  --ev-space-stack-lg: var(--ev-space-lg);
+  --ev-space-stack-xl: var(--ev-space-2xl);
+  --ev-space-stack-2xl: var(--ev-space-4xl);
+  --ev-space-group: 26px;
+  --ev-space-group-label: var(--ev-space-sm);
+  --ev-space-card: var(--ev-space-4xl);
+  --ev-cover-overlap: 72px;
+
+  --ev-text-display-size: min(64px, max(4.6vw, min(24px + 3.125vw, 56px)));
+  --ev-text-display-leading: 1.04;
+  --ev-text-display-tracking: -0.03em;
+  --ev-text-country-title-size: clamp(47.5px, 3.8vw, 52px);
+  --ev-text-country-title-leading: 1.06;
+  --ev-text-country-title-tracking: -0.025em;
+  --ev-text-country-title-weight: var(--ev-font-weight-heavy);
+  --ev-text-about-phrase-size: min(3.3vw, 40px);
+  --ev-text-about-phrase-leading: 1.15;
+  --ev-text-about-phrase-tracking: -0.02em;
+  --ev-text-about-phrase-weight: var(--ev-font-weight-bold);
+  --ev-text-h1-size: 40px;
+  --ev-text-h1-leading: 1.08;
+  --ev-text-h1-tracking: -0.025em;
+  --ev-text-h1-weight: var(--ev-font-weight-heavy);
+  --ev-text-h2-size: 32px;
+  --ev-text-h2-leading: 1.15;
+  --ev-text-h2-tracking: -0.02em;
+  --ev-text-h2-weight: var(--ev-font-weight-heavy);
+  --ev-text-title-l-size: 26px;
+  --ev-text-title-l-leading: 1.15;
+  --ev-text-title-l-tracking: -0.02em;
+  --ev-text-title-l-weight: var(--ev-font-weight-heavy);
+  --ev-text-title-m-size: 22px;
+  --ev-text-title-m-leading: 1.2;
+  --ev-text-title-m-tracking: -0.01em;
+  --ev-text-title-m-weight: var(--ev-font-weight-bold);
+  --ev-text-title-s-size: 20px;
+  --ev-text-title-s-leading: 1.3;
+  --ev-text-title-s-tracking: -0.01em;
+  --ev-text-title-s-weight: var(--ev-font-weight-bold);
+  --ev-text-accent-size: 18px;
+  --ev-text-accent-leading: 1.5;
+  --ev-text-body-size: 16px;
+  --ev-text-body-leading: 1.5;
+  --ev-text-body-s-size: 15px;
+  --ev-text-body-s-leading: 1.5;
+  --ev-text-small-size: 14px;
+  --ev-text-small-leading: 1.45;
+  --ev-text-caption-size: 13px;
+  --ev-text-caption-leading: 1.3;
+  --ev-text-eyebrow-tracking: 0.08em;
+  --ev-text-micro-size: 12px;
+  --ev-text-input-size: 16px;
+  --ev-text-input-weight: var(--ev-font-weight-semibold);
+
+  --ev-color-text: var(--ev-color-ink-900);
+  --ev-color-text-secondary: var(--ev-color-ink-600);
+  --ev-color-text-muted: var(--ev-color-ink-400);
+  --ev-color-text-illustration: var(--ev-color-ink-500);
+  --ev-color-text-on-dark: var(--ev-color-white);
+  --ev-color-text-on-dark-secondary: rgba(255, 255, 255, 0.66);
+  --ev-color-text-on-dark-soft: rgba(255, 255, 255, 0.86);
+  --ev-color-text-on-accent: var(--ev-color-mint-950);
+  --ev-color-text-label: var(--ev-color-mint-700);
+  --ev-color-link: var(--ev-color-violet-500);
+  --ev-color-focus: var(--ev-color-violet-500);
+  --ev-color-bg-page: var(--ev-color-ink-100);
+  --ev-color-bg-card: var(--ev-color-white);
+  --ev-color-bg-muted: var(--ev-color-ink-100);
+  --ev-color-bg-dark: var(--ev-color-ink-900);
+  --ev-color-bg-label: var(--ev-color-violet-100);
+  --ev-color-line: var(--ev-color-ink-200);
+  --ev-color-line-strong: var(--ev-color-ink-300);
+  --ev-color-accent: var(--ev-color-mint-500);
+  --ev-color-accent-gradient: linear-gradient(135deg, var(--ev-color-mint-300) 0%, var(--ev-color-mint-500) 50%, var(--ev-color-mint-600) 100%);
+  --ev-color-edge-gradient: linear-gradient(90deg, var(--ev-color-mint-300), var(--ev-color-mint-500));
+  --ev-color-error: var(--ev-color-red-500);
+  --ev-color-error-on-dark: var(--ev-color-red-300);
+  --ev-color-bg-success: #EAF9F2;
+  --ev-color-text-success: #1E6B50;
+  --ev-color-telegram: #2AABEE;
+  --ev-color-whatsapp: #25D366;
+  --ev-color-max-gradient: linear-gradient(135deg, #3D7BFF 0%, #8A4DFF 100%);
+
+  --ev-color-bg-muted-hover: #ECEAF4;
+  --ev-color-bg-dark-hover: #2E2847;
+  --ev-color-glass-bg-hover: rgba(255, 255, 255, 0.16);
+  --ev-focus-ring-width: 2px;
+  --ev-focus-ring-offset: 2px;
+  --ev-motion-shift: 3px;
+
+  --ev-color-glass-bg: rgba(255, 255, 255, 0.06);
+  --ev-color-glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --ev-color-glass-line: rgba(255, 255, 255, 0.1);
+  --ev-color-glass-dark: rgba(30, 26, 51, 0.3);
+  --ev-glass-blur: 12px;
+  --ev-glass-blur-strong: 16px;
+
+  --ev-radius-card: var(--ev-radius-2xl);
+  --ev-radius-plate: var(--ev-radius-xl);
+  --ev-radius-inner: var(--ev-radius-lg);
+  --ev-radius-control: var(--ev-radius-lg);
+  --ev-radius-chip: var(--ev-radius-sm);
+  --ev-radius-panel: var(--ev-radius-3xl);
+  --ev-radius-pill: 999px;
+  --ev-radius-round: 50%;
+
+  --ev-shadow-card: 0 0 0 1px rgba(30, 26, 51, 0.06), 0 18px 36px -24px rgba(30, 26, 51, 0.3);
+  --ev-shadow-card-accent: 0 0 0 1px rgba(30, 26, 51, 0.05), 0 18px 40px -28px rgba(110, 79, 246, 0.3);
+  --ev-shadow-float: 0 0 0 1px rgba(30, 26, 51, 0.05), 0 30px 60px -26px rgba(40, 30, 100, 0.5);
+  --ev-shadow-btn-accent: 0 8px 22px rgba(40, 170, 125, 0.28);
+  --ev-shadow-flag: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --ev-shadow-glass: inset 0 0 0 1px var(--ev-color-glass-line);
+  --ev-shadow-field-focus: inset 0 0 0 2px var(--ev-color-text);
+
+  --ev-duration-fast: var(--ev-duration-200);
+  --ev-duration-base: var(--ev-duration-350);
+  --ev-duration-edge: 6s;
+  --ev-duration-scene: 7s;
+  --ev-ease: ease;
+  --ev-proto-bg: #0F0C1C;
+  --ev-z-float: 40;
+  --ev-cta-bar-flag: 26px;
+  --ev-msg-lift: -1px;
+  --ev-msg-brand-hover: brightness(1.08);
+  --ev-transition-hover: color var(--ev-duration-350) ease, background-color var(--ev-duration-350) ease, border-color var(--ev-duration-350) ease, box-shadow var(--ev-duration-400) ease, opacity var(--ev-duration-350) ease, transform var(--ev-duration-400) ease;
+  --ev-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ev-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --ev-btn-height-l: 56px;
+  --ev-btn-height-m: 48px;
+  --ev-btn-height-s: 40px;
+  --ev-btn-font-l: 16px;
+  --ev-btn-font-m: 15px;
+  --ev-btn-font-s: 14px;
+  --ev-btn-pad-l: var(--ev-space-2xl);
+  --ev-btn-pad-m: var(--ev-space-xl);
+
+  --ev-field-height-inline: var(--ev-btn-height-l);
+  --ev-field-height-labeled: 64px;
+  --ev-field-pad: var(--ev-space-lg);
+
+  --ev-cb-field-height: 60px;
+  --ev-cb-icon: 44px;
+  --ev-cb-title: 18px;
+  --ev-cb-note-max: 440px;
+
+  --ev-chip-height: 48px;
+
+  --ev-msg-size: 40px;
+  --ev-msg-size-touch: 48px;
+  --ev-msg-radius-touch: var(--ev-radius-lg);
+  --ev-msg-size-topbar: 24px;
+  --ev-msg-radius-topbar: 7px;
+
+  --ev-dlg-close-size: 44px;
+  --ev-dlg-close-radius: var(--ev-radius-md);
+
+  --ev-header-pad: var(--ev-space-lg);
+  --ev-header-pad-fixed: var(--ev-space-md);
+  --ev-topbar-pad: 5px;
+  --ev-topbar-gap: clamp(16px, 16px + (100vw - 1180px) * 0.04, 20px);
+  --ev-logo-size: 22px;
+  --ev-logo-tracking: -0.03em;
+  --ev-burger-size: 42px;
+
+  --ev-menu-link-size: 17px;
+  --ev-menu-pad: 14px var(--ev-space-lg) var(--ev-space-xl);
+
+  --ev-footer-pad: var(--ev-space-7xl);
+  --ev-footer-phone-size: 32px;
+  --ev-footer-pill-height: var(--ev-btn-height-m);
+
+  --ev-dlg-width: 540px;
+  --ev-dlg-width-l: 1080px;
+  --ev-color-backdrop: rgba(22, 18, 40, 0.62);
+  --ev-backdrop-blur: 6px;
+
+  --ev-cb-pad: var(--ev-space-lg) var(--ev-space-2xl);
+  --ev-shadow-cb-bar: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+
+  --ev-tab-height: 44px;
+  --ev-tab-pad: var(--ev-space-lg);
+  --ev-shadow-tab: 0 0 0 1px rgba(30, 26, 51, 0.04), 0 6px 16px -12px rgba(30, 26, 51, 0.25);
+
+  --ev-faq-radius: 20px;
+  --ev-faq-pad: var(--ev-space-xl) var(--ev-space-xl) var(--ev-space-xl) var(--ev-space-2xl);
+  --ev-faq-answer-pad: 0 78px var(--ev-space-2xl) var(--ev-space-2xl);
+  --ev-shadow-faq: 0 14px 34px -22px rgba(30, 26, 51, 0.35);
+  --ev-faq-icon: 32px;
+
+  --ev-step-bg: linear-gradient(var(--ev-color-white) 55%, #F8F6FF 100%);
+
+  --ev-review-min-height: 300px;
+  --ev-review-ava: 46px;
+  --ev-review-ava-bg: linear-gradient(135deg, #B8A6FF 0%, var(--ev-color-violet-500) 100%);
+  --ev-color-stars: #FFB200;
+
+  --ev-tag-height: 24px;
+  --ev-article-pad: var(--ev-space-md) var(--ev-space-md) var(--ev-space-xl);
+
+  --ev-fab-height: 52px;
+  --ev-shadow-fab: 0 16px 30px -14px rgba(110, 79, 246, 0.75);
+  --ev-mcta-width: 440px;
+  --ev-mcta-bar: 72px;
+  --ev-shadow-mcta: 0 18px 40px -14px rgba(30, 26, 51, 0.55);
+  --ev-float-offset: var(--ev-space-xl);
+
+  --ev-cookie-width: 560px;
+
+  --ev-dlg-width-m: 820px;
+  --ev-pick-title: 24px;
+  --ev-pick-cols: 3;
+  --ev-pick-item-height: 48px;
+  --ev-pick-flag: 26px;
+  --ev-color-backdrop-light: rgba(30, 26, 51, 0.5);
+
+  --ev-rating-logo: var(--ev-icon-m);
+  --ev-rating-star: 14px;
+
+  --ev-drop-width: 560px;
+  --ev-shadow-drop: 0 16px 40px rgba(0, 0, 0, 0.1);
+
+  --ev-color-backdrop-strong: rgba(8, 6, 16, 0.94);
+  --ev-dlg-dark-pad: 28px;
+  --ev-dlg-head-flag: 48px;
+  --ev-shadow-dlg-flag: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --ev-color-glass-line-strong: rgba(255, 255, 255, 0.14);
+  --ev-dlg-head-pad: 22px;
+  --ev-go-close-reserve: 64px;
+  --ev-pick-search: 52px;
+
+  --ev-topbar-height: 34px;
+
+  --ev-duration-shine: 4.8s;
+  --ev-ease-shine: cubic-bezier(0.45, 0, 0.2, 1);
+
+  --ev-go-title-size: 30px;
+  --ev-go-lead-size: 16px;
+  --ev-go-lead-gap: var(--ev-space-md);
+  --ev-go-main-gap: var(--ev-space-4xl);
+  --ev-go-main-pad: var(--ev-space-4xl) var(--ev-space-4xl) var(--ev-space-3xl);
+  --ev-go-act-pad: var(--ev-space-2xl);
+  --ev-go-act-gap: var(--ev-space-md);
+  --ev-go-radius: var(--ev-radius-card);
+  --ev-go-art-height: 320px;
+  --ev-go-art-radius: 20px;
+  --ev-go-art-bleed: 0px;
+  --ev-go-glass: rgba(255, 255, 255, 0.07);
+  --ev-go-fact-pad-y: 7px;
+  --ev-go-fact-pad-r: var(--ev-space-md-plus);
+  --ev-go-fact-pad-l: 7px;
+  --ev-go-fact-radius: var(--ev-radius-lg);
+  --ev-go-fact-gap: var(--ev-space-sm-plus);
+  --ev-go-fact-icon: 34px;
+  --ev-go-row-h: 49px;
+  --ev-go-fact-icon-radius: 11px;
+  --ev-go-fact-icon-color: var(--ev-color-mint-300);
+  --ev-go-fact-svg: 18px;
+  --ev-go-fact-label: 12px;
+  --ev-go-fact-value: 14px;
+  --ev-go-fact-leading: 1.35;
+  --ev-go-facts-bleed: 0px;
+
+  --ev-icon-s: 16px;
+  --ev-icon-m: 20px;
+  --ev-icon-l: 24px;
+
+  --ev-check-size: 22px;
+  --ev-check-radius: 7px;
+
+  --ev-kv-value-size: 16px;
+
+  --ev-eyebrow-dot: 6px;
+
+  --ev-arrow-size: 48px;
+
+  --ev-rail-item: 46%;
+
+  --ev-flag-s: 18px;
+  --ev-flag-l: 40px;
+
+  --ev-fact-icon: 36px;
+  --ev-fact-icon-radius: var(--ev-radius-sm);
+  --ev-fact-radius: 18px;
+  --ev-fact-gap: var(--ev-space-sm-plus);
+
+  --ev-step-n: 32px;
+  --ev-step-n-font: 14px;
+  --ev-step-card-pad: var(--ev-space-4xl);
+
+  --ev-tile-size: 62px;
+  --ev-tile-radius: 17px;
+  --ev-tile-bg: linear-gradient(160deg, #4A4370, #2C2650);
+  --ev-tile-tilt: -6deg;
+  --ev-shadow-tile: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
+
+  --ev-glass-icon: 44px;
+  --ev-glass-icon-radius: var(--ev-radius-md);
+}
+
+:root {
+
+  --ev-home-sky-shade: linear-gradient(rgba(30, 26, 51, 0.15) 0%, rgba(30, 26, 51, 0) 35%, rgba(30, 26, 51, 0.35) 62%, rgba(30, 26, 51, 0.82) 100%);
+  --ev-home-sky-pos: 50% 70%;
+  --ev-home-sky-size: cover;
+  --ev-home-hero-pad: var(--ev-space-5xl);
+  --ev-home-lead-width: 571px;
+  --ev-home-lead-size: var(--ev-text-accent-size);
+  --ev-home-pick-width: 972px;
+  --ev-home-pick-pad: var(--ev-space-sm) var(--ev-space-sm) var(--ev-space-sm) var(--ev-space-2xl);
+  --ev-home-pick-bg: rgba(30, 26, 51, 0.55);
+  --ev-shadow-home-pick: 0 24px 60px -16px rgba(10, 6, 30, 0.85);
+  --ev-home-pick-label: 22px;
+  --ev-home-pick-field: var(--ev-btn-height-l);
+  --ev-home-pick-flag: 28px;
+  --ev-home-pick-go-pad: var(--ev-space-4xl);
+  --ev-home-pick-ring: 1.5px;
+  --ev-home-pick-edge: 3px;
+  --ev-home-pick-spin: 3.6s;
+  --ev-home-card-icon: var(--ev-btn-height-m);
+  --ev-home-card-icon-radius: 15px;
+  --ev-home-card-title: var(--ev-text-accent-size);
+  --ev-home-cards-pad: var(--ev-space-6xl);
+
+  --ev-how-dot: 40px;
+  --ev-how-dot-font: var(--ev-text-body-size);
+  --ev-how-gap: var(--ev-space-4xl);
+  --ev-how-head: var(--ev-space-5xl);
+  --ev-how-final: var(--ev-text-title-m-size);
+  --ev-how-bg: radial-gradient(ellipse 34% 42% at 0% -6%, rgba(244, 184, 214, 0.42) 0%, rgba(242, 198, 220, 0.14) 50%, rgba(242, 198, 220, 0) 76%),
+    radial-gradient(ellipse 34% 42% at 100% -6%, rgba(170, 150, 255, 0.32) 0%, rgba(184, 166, 255, 0.12) 50%, rgba(184, 166, 255, 0) 76%),
+    radial-gradient(ellipse 34% 42% at 0% 106%, rgba(170, 150, 255, 0.32) 0%, rgba(184, 166, 255, 0.12) 50%, rgba(184, 166, 255, 0) 76%),
+    radial-gradient(ellipse 34% 42% at 100% 106%, rgba(244, 184, 214, 0.42) 0%, rgba(242, 198, 220, 0.14) 50%, rgba(242, 198, 220, 0) 76%),
+    var(--ev-color-ink-100);
+  --ev-plate-line: inset 0 0 0 1px rgba(30, 26, 51, 0.07);
+  --ev-plate-inset: var(--ev-space-lg);
+  --ev-home-lead-leading: var(--ev-text-accent-leading);
+  --ev-how-pad: var(--ev-space-7xl);
+  --ev-how-zoom: 1;
+  --ev-how-text: 486px;
+  --ev-about-pad: 88px;
+  --ev-about-h-width: 1040px;
+  --ev-about-rule: var(--ev-space-6xl);
+  --ev-tail-top: 88px;
+  --ev-arts-bottom: var(--ev-space-10xl);
+  --ev-guar-pad-main: 44px;
+  --ev-guar-pad: 36px;
+  --ev-strip-text: 260px;
+  --ev-final-p: 400px;
+  --ev-foot-word-gap: var(--ev-space-sm);
+  --ev-foot-sky-shift: -10.5vw;
+
+  --ev-color-edge-base: rgba(255, 255, 255, 0.12);
+  --ev-color-edge-mint: #7DEBC3;
+  --ev-color-edge-lilac: #B8A6FF;
+  --ev-color-edge-base-light: rgba(110, 79, 246, 0.12);
+  --ev-edge-pad: 2px;
+  --ev-edge-fade: 0.6s;
+  --ev-sticky-move: 0.5s;
+  --ev-sticky-fade-out: 0.4s;
+  --ev-sticky-fade-in: 0.3s;
+  --ev-sticky-line: #E4E2EC;
+  --ev-reveal-shift: 28px;
+  --ev-reveal-fade: 0.8s;
+  --ev-reveal-move: 0.9s;
+  --ev-how-line-draw: 1.8s;
+  --ev-ease-draw: cubic-bezier(0.45, 0, 0.2, 1);
+  --ev-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ev-how-dot-pop: 0.5s;
+  --ev-cta-bar-move: 0.25s;
+  --ev-cta-bar-spin: 4.5s;
+  --ev-tip-fade: 0.15s;
+  --ev-tip-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --ev-tip-width: 280px;
+  --ev-home-flag-lift: -2px;
+  --ev-home-pick-flags-w: 124px;
+
+  --ev-country-sky-shade: linear-gradient(to right, #1E1A33 0%, rgba(30, 26, 51, 0.9) 27%, rgba(30, 26, 51, 0.5) 42%, rgba(30, 26, 51, 0) 54%), linear-gradient(to top, rgba(30, 26, 51, 0.5) 0%, rgba(30, 26, 51, 0) 32%), linear-gradient(to bottom, rgba(30, 26, 51, 0.45) 0%, rgba(30, 26, 51, 0) 16%);
+  --ev-country-sky-shade-m: linear-gradient(to right, #1E1A33 0%, rgba(30, 26, 51, 0.92) 34%, rgba(30, 26, 51, 0.5) 50%, rgba(30, 26, 51, 0) 62%), linear-gradient(to top, rgba(30, 26, 51, 0.5) 0%, rgba(30, 26, 51, 0) 32%);
+  --ev-country-sky-pos: 100% 40%;
+  --ev-country-sky-filter: brightness(0.56) saturate(0.95);
+  --ev-country-sky-size: 133% auto;
+  --ev-country-hero-pad: var(--ev-space-5xl);
+  --ev-country-cover-tail: var(--ev-space-2xl);
+  --ev-country-title: var(--ev-text-country-title-size);
+  --ev-country-title-width: 640px;
+  --ev-country-cb-width: 340px;
+  --ev-country-place-h: 28px;
+  --ev-country-place-bg: rgba(255, 255, 255, 0.94);
+  --ev-country-cb-title: 22px;
+  --ev-country-cb-go: 176px;
+  --ev-country-cb-bg: rgba(30, 26, 51, 0.34);
+  --ev-country-cb-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+  --ev-country-cb-text-shadow: 0 1px 12px rgba(20, 16, 40, 0.35);
+  --ev-country-sample-w: 330px;
+  --ev-country-sample-w-t: 300px;
+  --ev-country-sample-tilt: -3deg;
+  --ev-country-sample-doc-r: 20px;
+  --ev-country-sample-img-r: 10px;
+  --ev-country-sample-doc-min: 420px;
+  --ev-country-sample-fade: 90px;
+  --ev-country-sample-mob-gap: 22px;
+  --ev-country-sample-gap: 18px;
+  --ev-country-sample-ico: 36px;
+  --ev-country-sample-lead: 17px;
+  --ev-country-sample-small: 14.5px;
+  --ev-country-sample-title-m: 28px;
+  --ev-country-sample-title-s: 24px;
+  --ev-country-sample-sky: #E9E6FB;
+  --ev-country-sample-glow: radial-gradient(60% 55% at 50% 50%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 75%);
+  --ev-country-sample-img-shadow: 0 0 0 1px rgba(30, 26, 51, 0.05), 0 30px 60px -26px rgba(40, 30, 100, 0.5);
+  --ev-country-sample-shadow: 0 1px 2px rgba(30, 26, 51, 0.04), 0 18px 40px -24px rgba(40, 30, 100, 0.28);
+  --ev-need-h: 24ch;
+  --ev-need-dot-on: 18px;
+  --ev-country-duo-pad: 64px;
+  --ev-country-duo-pad-m: 56px;
+  --ev-country-duo-gap: 64px;
+  --ev-country-duo-bg: radial-gradient(34% 30% at 0% -4%, rgba(244, 184, 214, 0.42) 0%, rgba(242, 198, 220, 0.14) 50%, rgba(242, 198, 220, 0) 76%),
+    radial-gradient(34% 30% at 100% -4%, rgba(170, 150, 255, 0.32) 0%, rgba(184, 166, 255, 0.12) 50%, rgba(184, 166, 255, 0) 76%),
+    radial-gradient(34% 30% at 0% 104%, rgba(170, 150, 255, 0.32) 0%, rgba(184, 166, 255, 0.12) 50%, rgba(184, 166, 255, 0) 76%),
+    radial-gradient(34% 30% at 100% 104%, rgba(244, 184, 214, 0.42) 0%, rgba(242, 198, 220, 0.14) 50%, rgba(242, 198, 220, 0) 76%), #F4F3F8;
+  --ev-country-sample-mob-h: 300px;
+  --ev-country-sample-dlg: 560px;
+
+  --ev-anketa-scroll: 72px;
+  --ev-anketa-side: 300px;
+  --ev-anketa-up-view: 224px;
+  --ev-anketa-dont: 64px;
+  --ev-upload-done-line: rgba(63, 211, 160, 0.7);
+  --ev-upload-frame-bg: linear-gradient(135deg, #F1EEFF 0%, #F7F3FB 100%);
+  --ev-upload-img-shadow: 0 10px 18px rgba(40, 30, 100, 0.22);
+  --ev-upload-badge-bg: rgba(30, 26, 51, 0.82);
+  --ev-upload-badge-size: 11px;
+  --ev-upload-badge-track: 0.02em;
+  --ev-upload-badge-at: 18px;
+  --ev-upload-dont-w: 68px;
+  --ev-anketa-bg: radial-gradient(34% 42% at 0% -6%, rgba(244, 184, 214, 0.42) 0%, rgba(242, 198, 220, 0.14) 50%, rgba(242, 198, 220, 0) 76%),
+    radial-gradient(34% 42% at 100% -6%, rgba(170, 150, 255, 0.32) 0%, rgba(184, 166, 255, 0.12) 50%, rgba(184, 166, 255, 0) 76%),
+    radial-gradient(34% 42% at 0% 106%, rgba(170, 150, 255, 0.32) 0%, rgba(184, 166, 255, 0.12) 50%, rgba(184, 166, 255, 0) 76%),
+    radial-gradient(34% 42% at 100% 106%, rgba(244, 184, 214, 0.42) 0%, rgba(242, 198, 220, 0.14) 50%, rgba(242, 198, 220, 0) 76%), #F4F3F8;
+  --ev-anketa-pad: 44px 48px;
+  --ev-phone-list-w: 320px;
+  --ev-phone-list-h: 340px;
+  --ev-phone-list-max: calc(100vw - 48px);
+  --ev-turn-half: 180deg;
+  --ev-phone-opt-h: 44px;
+  --ev-phone-fl-opt: 22px;
+  --ev-phone-fl-ring: rgba(30, 26, 51, 0.08);
+  --ev-dp-w: 308px;
+  --ev-dp-pad: 56px;
+  --ev-dp-nav: 36px;
+  --ev-dp-day: 38px;
+  --ev-dp-dow: 28px;
+  --ev-dp-today-ring: 1.5px;
+  --ev-dp-year: 82px;
+  --ev-radius-dp: 10px;
+  --ev-radius-xl-minus: 20px;
+  --ev-dp-dow-color: #8F8BA3;
+  --ev-dp-hover: rgba(30, 26, 51, 0.06);
+  --ev-dp-shadow: 0 0 0 1px rgba(30, 26, 51, 0.06), 0 28px 56px -20px rgba(30, 26, 51, 0.45);
+  --ev-anketa-sel-ring: 1.5px;
+  --ev-anketa-fill-max: 420px;
+  --ev-anketa-num-track: 0.04em;
+  --ev-anketa-done-mark: 56px;
+  --ev-anketa-who-max: 520px;
+  --ev-anketa-back-w: 56px;
+  --ev-anketa-dot: 22px;
+  --ev-anketa-pop-bg: #DDF7EE;
+  --ev-anketa-pop-size: 11.5px;
+  --ev-anketa-bar-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --ev-anketa-bar-flag: 20px;
+  --ev-anketa-bar-flag-r: 6px;
+  --ev-anketa-bar-total: 17px;
+  --ev-anketa-plist-n: 28px;
+  --ev-anketa-incl-size: 12.5px;
+  --ev-anketa-sum-line: rgba(30, 26, 51, 0.08);
+  --ev-anketa-ask-bg: linear-gradient(to bottom, #FFFFFF 40%, #F6F3FF 100%);
+  --ev-country-icon-s: 18px;
+  --ev-head-b: 0px;
+  --ev-form-dlg-bg: radial-gradient(80% 140px at 20% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #DCE5FC 0px, #E9E3FB 120px, #FFFFFF 320px);
+  --ev-strip-shadow-hover: 0 0 0 1px rgba(110, 79, 246, 0.16), 0 18px 40px -26px rgba(110, 79, 246, 0.45);
+  --ev-cta-bar-bg-hover: #0C0A16;
+  --ev-chat-hover: #5C3EE8;
+  --ev-home-pick-field-hover: #F5F4F9;
+  --ev-home-pick-field-glow: 0 0 0 4px rgba(125, 235, 195, 0.12);
+  --ev-about-card-top: 30px;
+  --ev-about-kd: var(--ev-space-4xl);
+
+  --ev-guar-shade: linear-gradient(180deg, rgba(30, 26, 51, 0.35) 0%, rgba(30, 26, 51, 0) 30%), radial-gradient(60% 55% at 45% 45%, rgba(30, 26, 51, 0.45) 0%, rgba(30, 26, 51, 0) 75%);
+  --ev-guar-card-bg: rgba(255, 255, 255, 0.05);
+  --ev-guar-h: 28px;
+  --ev-guar-blur: 14px;
+
+  --ev-rev-cols: 4;
+  --ev-about-bg: radial-gradient(ellipse 45% 55% at 22% 32%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 35% 45% at 78% 34%, rgba(116, 232, 191, 0.28), rgba(116, 232, 191, 0) 70%),
+    linear-gradient(180deg, #DCE5FC 0%, #E5DDFA 45%, #F6E2EF 100%);
+  --ev-about-h: 40px;
+  --ev-about-muted: #8E89A6;
+  --ev-about-n: 64px;
+  --ev-qa-side: 300px;
+
+  --ev-final-shade: radial-gradient(70% 50% at 50% 0%, rgba(110, 79, 246, 0.22) 0%, rgba(110, 79, 246, 0) 70%);
+  --ev-final-photo-shade: linear-gradient(180deg, rgba(30, 26, 51, 0) 55%, rgba(30, 26, 51, 0.5) 100%);
+  --ev-final-photo-h: 260px;
+  --ev-foot-word: min(17vw, 240px);
+  --ev-foot-sky: min(46vw, 660px);
+  --ev-foot-word-fill: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.92) 60%, rgba(233, 222, 255, 0.75) 100%);
+  --ev-foot-num-fill: linear-gradient(180deg, var(--ev-color-mint-300) 0%, rgba(116, 232, 191, 0.92) 60%, rgba(116, 232, 191, 0.75) 100%);
+}
+
+@media (max-width: 992px) {
+  :root {
+    --ev-layout-gutter: 32px;
+    --ev-space-section: var(--ev-space-7xl);
+    --ev-space-before-final: var(--ev-space-8xl);
+    --ev-space-card: var(--ev-space-2xl);
+    --ev-cover-overlap: 48px;
+
+    --ev-text-country-title-size: calc(32px + 1.5625vw);
+    --ev-text-about-phrase-size: 3.4vw;
+    --ev-text-h1-size: 30px;
+    --ev-text-h1-leading: 1.15;
+
+    --ev-step-card-pad: var(--ev-space-md) var(--ev-space-lg);
+    --ev-flag-l: 20px;
+    --ev-go-title-size: 26px;
+    --ev-text-display-size: 48px;
+    --ev-dlg-dark-pad: var(--ev-space-lg);
+    --ev-go-close-reserve: 56px;
+    --ev-topbar-height: 0px;
+    --ev-home-pick-pad: var(--ev-space-xs) var(--ev-space-xs) var(--ev-space-xs) var(--ev-space-xl);
+    --ev-home-pick-label: 18px;
+    --ev-home-pick-field: var(--ev-btn-height-m);
+    --ev-home-pick-go-pad: 22px;
+    --ev-plate-inset: 0px;
+    --ev-country-sky-shade: linear-gradient(to bottom, rgba(30, 26, 51, 0.55) 0%, rgba(30, 26, 51, 0.35) 14%, rgba(30, 26, 51, 0.7) 34%, #1E1A33 52%);
+    --ev-country-sky-pos: 72% 0;
+    --ev-country-sky-size: auto 560px;
+    --ev-country-duo-pad: 56px;
+    --ev-country-title: calc(32px + 1.5625vw);
+    --ev-country-cover-tail: 0px;
+    --ev-guar-h: 28px;
+    --ev-rev-cols: 2.2;
+    --ev-about-h: 26px;
+    --ev-about-n: 64px;
+    --ev-how-zoom: 0.66;
+    --ev-about-pad: var(--ev-space-section);
+    --ev-about-rule: var(--ev-space-3xl);
+    --ev-tail-top: var(--ev-space-8xl);
+    --ev-arts-bottom: var(--ev-space-8xl);
+    --ev-footer-pad: var(--ev-space-6xl);
+    --ev-go-main-gap: var(--ev-space-2xl);
+    --ev-go-main-pad: var(--ev-space-2xl) var(--ev-space-2xl) 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ev-layout-gutter: var(--ev-space-xl);
+    --ev-layout-gutter-card: var(--ev-space-sm);
+    --ev-layout-gutter-edge: var(--ev-space-lg);
+    --ev-space-section: var(--ev-space-6xl);
+    --ev-space-before-final: var(--ev-space-6xl);
+    --ev-space-card: var(--ev-space-xl);
+    --ev-cover-overlap: 32px;
+    --ev-radius-panel: var(--ev-radius-xl);
+
+    --ev-text-country-title-size: clamp(32px, 9.6vw, 40px);
+    --ev-text-about-phrase-size: 24px;
+    --ev-text-h1-size: 28px;
+    --ev-text-h1-leading: 1.08;
+    --ev-text-h2-size: 24px;
+    --ev-text-title-l-size: 22px;
+    --ev-text-title-m-size: 20px;
+    --ev-text-title-s-size: 18px;
+    --ev-text-accent-size: 15px;
+    --ev-text-body-size: 15px;
+    --ev-text-body-s-size: 14px;
+    --ev-text-small-size: 13px;
+    --ev-text-caption-size: 12px;
+
+    --ev-btn-height-l: 52px;
+    --ev-btn-height-m: 44px;
+    --ev-go-title-size: 22px;
+    --ev-text-display-size: clamp(34px, 34px + (100vw - 320px) * 0.0429, 48px);
+    --ev-text-display-leading: 1.05;
+    --ev-text-display-tracking: -0.04em;
+    --ev-pick-cols: 1;
+    --ev-pick-title: 20px;
+    --ev-pick-item-height: 44px;
+    --ev-dlg-head-flag: 40px;
+    --ev-go-close-reserve: 52px;
+    --ev-home-sky-shade: linear-gradient(rgba(30, 26, 51, 0.1) 0%, rgba(30, 26, 51, 0.35) 55%, rgba(30, 26, 51, 0.85) 100%);
+    --ev-home-sky-pos: 90% 100%;
+    --ev-home-sky-size: auto 165%;
+    --ev-home-hero-pad: var(--ev-space-2xs) var(--ev-space-xl);
+    --ev-home-lead-size: var(--ev-text-body-size);
+    --ev-home-pick-pad: var(--ev-space-sm);
+    --ev-home-pick-label: var(--ev-text-body-s-size);
+    --ev-home-pick-field: var(--ev-btn-height-l);
+    --ev-home-card-icon: var(--ev-btn-height-s);
+    --ev-home-card-icon-radius: 13px;
+    --ev-home-card-title: var(--ev-text-body-size);
+    --ev-home-cards-pad: var(--ev-space-4xl);
+    --ev-how-dot: 34px;
+    --ev-how-dot-font: 15px;
+    --ev-how-gap: var(--ev-space-2xl);
+    --ev-how-head: var(--ev-space-4xl);
+    --ev-guar-h: 24px;
+    --ev-rev-cols: 1.15;
+    --ev-about-h: 24px;
+    --ev-about-n: 48px;
+    --ev-foot-word: 23vw;
+    --ev-home-lead-leading: 1.45;
+    --ev-how-pad: var(--ev-space-5xl);
+    --ev-how-zoom: 0.9;
+    --ev-about-rule: var(--ev-space-2xl);
+    --ev-arts-bottom: var(--ev-space-6xl);
+    --ev-final-photo-h: 248px;
+    --ev-foot-word-gap: var(--ev-space-6xl);
+    --ev-foot-sky: 380px;
+    --ev-home-pick-flags-w: 76px;
+    --ev-country-sky-shade: linear-gradient(to bottom, rgba(30, 26, 51, 0.5) 0%, rgba(30, 26, 51, 0.3) 12%, rgba(30, 26, 51, 0.72) 30%, #1E1A33 46%);
+    --ev-country-sky-pos: 71% 0;
+    --ev-country-sky-size: auto 470px;
+    --ev-country-duo-pad: 40px;
+    --ev-country-duo-gap: 40px;
+    --ev-country-title: clamp(32px, 9.6vw, 40px);
+    --ev-country-cover-tail: 0px;
+    --ev-foot-sky-shift: -64px;
+    --ev-about-card-top: var(--ev-space-xl);
+    --ev-about-kd: 14px;
+    --ev-footer-phone-size: 20px;
+    --ev-tab-height: var(--ev-btn-height-s);
+    --ev-tab-pad: var(--ev-space-sm-plus);
+    --ev-faq-pad: var(--ev-space-xl);
+    --ev-faq-answer-pad: 0 var(--ev-space-xl) var(--ev-space-xl);
+    --ev-go-lead-size: 14.5px;
+    --ev-go-lead-gap: var(--ev-space-sm);
+    --ev-go-main-pad: var(--ev-space-xl) 18px 18px;
+    --ev-go-act-pad: 18px;
+    --ev-go-act-gap: var(--ev-space-sm-plus);
+    --ev-go-radius: 22px;
+    --ev-go-art-height: 148px;
+    --ev-go-art-radius: var(--ev-radius-lg);
+    --ev-go-art-bleed: 6px;
+    --ev-go-fact-pad-y: clamp(8px, 8px + (100vw - 320px) * 0.01429, 9px);
+    --ev-go-fact-pad-r: clamp(7px, 7px + (100vw - 320px) * 0.0429, 10px);
+    --ev-go-fact-pad-l: clamp(8px, 8px + (100vw - 320px) * 0.0286, 10px);
+    --ev-go-fact-label: clamp(11px, 11px + (100vw - 320px) * 0.00714, 11.5px);
+    --ev-go-fact-value: clamp(11.5px, 11.5px + (100vw - 320px) * 0.0214, 13px);
+    --ev-go-facts-bleed: 52px;
+    --ev-fact-icon: 30px;
+    --ev-fact-icon-radius: 10px;
+    --ev-fact-radius: var(--ev-radius-lg);
+    --ev-fact-gap: var(--ev-space-xs);
+    --ev-step-n: 28px;
+    --ev-step-n-font: 12px;
+    --ev-rail-item: 84%;
+    --ev-tile-size: 53px;
+    --ev-tile-radius: 15px;
+  }
+}
+
+:root {
+  --ev-page-sky-shade: linear-gradient(90deg, rgba(30, 26, 51, 0.72) 0%, rgba(30, 26, 51, 0.4) 46%, rgba(30, 26, 51, 0) 78%), linear-gradient(rgba(30, 26, 51, 0.5) 0%, rgba(30, 26, 51, 0.12) 46%, rgba(30, 26, 51, 0.3) 100%);
+  --ev-page-sky-pos: 50% 88%;
+  --ev-page-sky-size: cover;
+  --ev-page-hero-pad: 56px;
+  --ev-page-hero-pad-tools: 92px;
+  --ev-page-cover-tail: var(--ev-space-2xl);
+  --ev-page-crumbs-top: var(--ev-space-md);
+  --ev-page-crumbs-font: 14px;
+  --ev-page-crumbs-color: rgba(255, 255, 255, 0.56);
+  --ev-page-title-top: 36px;
+  --ev-page-title: 52px;
+  --ev-page-title-leading: 1.06;
+  --ev-page-title-tracking: -0.03em;
+  --ev-page-title-max: 16.18em;
+  --ev-page-lead-top: var(--ev-space-lg);
+  --ev-page-lead-max: 31.72em;
+  --ev-page-lead-color: rgba(255, 255, 255, 0.74);
+}
+@media (max-width: 992px) {
+  :root {
+    --ev-page-title: 40px;
+    --ev-page-cover-tail: 0px;
+    --ev-page-hero-pad: 40px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --ev-page-sky-shade: linear-gradient(rgba(30, 26, 51, 0.62) 0%, rgba(30, 26, 51, 0.3) 52%, rgba(30, 26, 51, 0.35) 100%);
+    --ev-page-sky-pos: 30% 100%;
+    --ev-page-sky-size: auto 150%;
+    --ev-page-hero-pad: 28px;
+    --ev-page-hero-pad-tools: 64px;
+    --ev-page-crumbs-top: var(--ev-space-3xs);
+    --ev-page-crumbs-font: 12px;
+    --ev-page-title-top: var(--ev-space-xl);
+    --ev-page-title: 32px;
+    --ev-page-title-leading: 1.08;
+    --ev-page-lead-top: var(--ev-space-md);
+  }
+}
+
+:root {
+  --ev-catalog-overlap: 37px;
+  --ev-catalog-tools-pad: var(--ev-space-sm-plus);
+  --ev-catalog-tools-mb: var(--ev-space-3xl);
+  --ev-catalog-tools-radius: 22px;
+  --ev-catalog-tools-shadow: 0 0 0 1px rgba(30, 26, 51, 0.04), 0 28px 48px -30px rgba(30, 26, 51, 0.5);
+  --ev-catalog-ctl-h: 54px;
+  --ev-catalog-search-pad: 18px;
+  --ev-catalog-search-ico: 18px;
+  --ev-catalog-region-h: 54px;
+  --ev-catalog-region-pad: 18px;
+  --ev-catalog-region-radius: var(--ev-radius-md);
+  --ev-catalog-region-font: 14px;
+  --ev-catalog-tile-pad: 22px;
+  --ev-catalog-tile-gap: 18px;
+  --ev-catalog-tile-radius: var(--ev-radius-xl);
+  --ev-catalog-tile-shadow: 0 0 0 1px rgba(30, 26, 51, 0.04), 0 16px 32px -24px rgba(30, 26, 51, 0.28);
+  --ev-catalog-tile-shadow-hover: 0 0 0 1px rgba(30, 26, 51, 0.05), 0 26px 44px -26px rgba(30, 26, 51, 0.42);
+  --ev-catalog-tile-lift: -3px;
+  --ev-catalog-flag: 44px;
+  --ev-catalog-flag-ring: 0 0 0 1px rgba(30, 26, 51, 0.06);
+  --ev-catalog-name: 18px;
+  --ev-catalog-name-leading: 1.25;
+  --ev-catalog-dd: 15px;
+  --ev-catalog-dd-leading: 1.35;
+  --ev-catalog-line: #EFEDF5;
+  --ev-catalog-sum: 22px;
+  --ev-catalog-go-h: 40px;
+  --ev-catalog-arrow-shift: 3px;
+  --ev-catalog-ask-title: 20px;
+  --ev-catalog-ask-tracking: -0.01em;
+  --ev-catalog-ask-s: 15px;
+  --ev-catalog-ask-gap: var(--ev-space-3xs);
+  --ev-catalog-ask-text: 260px;
+  --ev-catalog-ask-tile: 56px;
+  --ev-catalog-phone: 20px;
+}
+@media (max-width: 992px) {
+  :root {
+    --ev-catalog-region-h: 44px;
+    --ev-catalog-region-pad: var(--ev-space-md-plus);
+    --ev-catalog-region-radius: var(--ev-radius-sm);
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --ev-catalog-tools-pad: var(--ev-space-sm);
+    --ev-catalog-tools-mb: var(--ev-space-lg);
+    --ev-catalog-tools-radius: 20px;
+    --ev-catalog-region-h: 42px;
+    --ev-catalog-region-pad: var(--ev-space-sm-plus);
+    --ev-catalog-region-font: 13px;
+    --ev-catalog-tile-radius: 20px;
+    --ev-catalog-flag: 40px;
+    --ev-catalog-name: 16px;
+    --ev-catalog-name-leading: 1.25;
+    --ev-catalog-sum: 17px;
+    --ev-catalog-go-h: 36px;
+    --ev-catalog-ask-tile: 48px;
+    --ev-catalog-ask-gap: var(--ev-space-xs);
+  }
+}
+
+:root {
+  --ev-toast-bottom: var(--ev-space-2xl);
+  --ev-toast-leading: 1.4;
+  --ev-toast-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  --ev-z-toast: 320;
+}
+@media (max-width: 767px) {
+  :root { --ev-toast-bottom: calc(var(--ev-space-lg) + env(safe-area-inset-bottom, 0px)); }
+}
+
+:root {
+  --ev-foot-sub-text: 600px;
+  --ev-foot-sub-form: 520px;
+  --ev-foot-sub-title: 22px;
+  --ev-foot-sub-leading: 1.45;
+  --ev-foot-sub-field: 52px;
+  --ev-foot-sub-field-bg: rgba(255, 255, 255, 0.09);
+  --ev-foot-sub-legal: 12.5px;
+  --ev-foot-sub-legal-color: rgba(255, 255, 255, 0.42);
+}
+@media (max-width: 767px) {
+  :root {
+    --ev-foot-sub-title: 20px;
+    --ev-foot-sub-field: 44px;
+    --ev-foot-sub-legal: var(--ev-text-micro-size);
+  }
+}
+
+:root {
+  --ev-pg-title-gap: var(--ev-space-3xl);
+  --ev-pg-first: var(--ev-space-6xl);
+  --ev-pg-title-tracking: -0.025em;
+  --ev-icard-pad-y: var(--ev-space-3xl);
+  --ev-icard-pad-x: var(--ev-space-3xl);
+  --ev-icard-pad: var(--ev-icard-pad-y) var(--ev-icard-pad-x);
+  --ev-icard-title: 20px;
+  --ev-icard-top: 48px;
+  --ev-icard-logos: 48px;
+  --ev-icard-ico-row: 40px;
+  --ev-icard-logo: 34px;
+  --ev-icard-logo-ring: 0 0 0 1px rgba(30, 26, 51, 0.08);
+  --ev-radius-xs-s: 6px;
+  --ev-icard-ico-radius: 15px;
+  --ev-icard-svg: 22px;
+}
+@media (max-width: 992px) {
+  :root {
+    --ev-icard-pad-y: 22px;
+    --ev-pg-first: var(--ev-space-4xl);
+    --ev-icard-pad-x: var(--ev-space-xl);
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --ev-pg-title-gap: var(--ev-space-xl);
+    --ev-pg-first: var(--ev-space-3xl);
+    --ev-icard-title: 18px;
+    --ev-icard-top: 44px;
+    --ev-icard-ico-radius: var(--ev-radius-md);
+    --ev-icard-svg: 20px;
+    --ev-icard-ico-at: 18px;
+    --ev-need3-title: 17px;
+    --ev-need3-p: 13.5px;
+  }
+}
+
+:root {
+  --ev-page-aside: 400px;
+  --ev-page-split-gap: var(--ev-space-lg);
+  --ev-page-split-title-top: var(--ev-space-xl);
+  --ev-page-split-title-max: 470px;
+  --ev-step-n-l: 40px;
+}
+@media (max-width: 992px) {
+  :root { --ev-page-split-gap: var(--ev-space-xl); }
+}
+@media (max-width: 767px) {
+  :root { --ev-page-split-title-top: var(--ev-space-md); --ev-page-split-title-max: none; }
+}
+
+:root {
+  --ev-garantii-card-pad: 26px var(--ev-space-3xl) var(--ev-space-3xl);
+  --ev-garantii-card-radius: var(--ev-radius-xl);
+  --ev-page-glass: rgba(255, 255, 255, 0.08);
+  --ev-page-glass-line: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --ev-page-glass-blur: blur(16px) saturate(1.4);
+  --ev-garantii-num: 64px;
+  --ev-garantii-num-tracking: -0.04em;
+  --ev-garantii-t: 20px;
+  --ev-garantii-t-tracking: -0.015em;
+  --ev-garantii-p-color: rgba(255, 255, 255, 0.7);
+  --ev-garantii-note-ico: 40px;
+  --ev-garantii-note-ico-radius: 13px;
+  --ev-garantii-note-ico-bg: linear-gradient(160deg, #3A3459 0%, #1E1A33 100%);
+  --ev-garantii-note-muted: #6B6880;
+  --ev-garantii-ok: 22px;
+  --ev-garantii-ok-bg: linear-gradient(135deg, #74E8BF 0%, #3FD3A0 100%);
+  --ev-garantii-ok-ink: #0F2A20;
+  --ev-garantii-no-ink: #8F8BA3;
+  --ev-garantii-yn-ico: 24px;
+  --ev-garantii-yn-leading: 1.45;
+  --ev-garantii-tr: 86%;
+  --ev-tbl-td-pad: 18px;
+}
+@media (max-width: 992px) {
+  :root { --ev-garantii-num: 48px; }
+}
+@media (max-width: 767px) {
+  :root {
+    --ev-garantii-card-pad: var(--ev-space-xl) var(--ev-space-xl) 22px;
+    --ev-garantii-card-radius: 20px;
+    --ev-garantii-num: 48px;
+    --ev-garantii-t: 18px;
+    --ev-garantii-note-ico: 36px;
+  }
+}
+
+:root {
+  --ev-offices-tab-h: 44px;
+  --ev-offices-tab-font: 14px;
+  --ev-offices-pad: var(--ev-space-4xl);
+  --ev-offices-radius: var(--ev-radius-2xl);
+  --ev-offices-h-gap: 22px;
+  --ev-offices-dl-gap: 18px;
+  --ev-offices-req-gap: var(--ev-space-3xl);
+  --ev-offices-dt: 13px;
+  --ev-offices-dd: 15px;
+  --ev-offices-map-bg: radial-gradient(70% 90% at 80% 10%, rgba(110, 79, 246, 0.16) 0%, rgba(110, 79, 246, 0) 70%), linear-gradient(160deg, #ECEAF6 0%, #E4E0F4 100%);
+  --ev-offices-map-ink: #8F8BA3;
+  --ev-offices-map-font: 14px;
+  --ev-offices-map-ico: 32px;
+  --ev-offices-map-h: 200px;
+}
+@media (max-width: 992px) {
+  :root { --ev-offices-pad: var(--ev-space-2xl); --ev-offices-dl-gap: var(--ev-space-md-plus); --ev-offices-req-gap: var(--ev-space-2xl); }
+}
+@media (max-width: 767px) {
+  :root { --ev-offices-pad: 22px var(--ev-space-xl); --ev-offices-radius: var(--ev-radius-xl); --ev-offices-dl-gap: 18px; }
+}
+
+:root {
+  --ev-onas-fact-pad: var(--ev-space-xl) 22px 22px;
+  --ev-onas-fact-radius: var(--ev-space-xl);
+  --ev-onas-fact-n: 36px;
+  --ev-onas-fact-leading: 1.05;
+  --ev-onas-story-pad: 44px 44px 46px;
+  --ev-onas-story-p: 16px;
+  --ev-onas-story-leading: 1.6;
+  --ev-onas-map-pad-r: 44px;
+  --ev-onas-pin-dot: 20px;
+  --ev-onas-facts-top: var(--ev-space-4xl);
+  --ev-onas-map-min: 320px;
+  --ev-onas-pin-font: 16px;
+  --ev-onas-pin-gap: var(--ev-space-md);
+}
+@media (max-width: 992px) {
+  :root { --ev-onas-fact-n: 30px; --ev-onas-story-pad: var(--ev-space-3xl) var(--ev-space-2xl) 30px; }
+}
+@media (max-width: 767px) {
+  :root { --ev-onas-fact-pad: var(--ev-space-md-plus) var(--ev-space-lg) var(--ev-space-lg); --ev-onas-fact-radius: var(--ev-radius-lg); --ev-onas-fact-n: 26px; --ev-onas-story-pad: var(--ev-space-2xl) var(--ev-space-xl) 26px; --ev-onas-story-p: 15px; --ev-onas-pin-dot: 16px; --ev-onas-pin-font: 13.5px; --ev-onas-pin-gap: var(--ev-space-sm-plus); --ev-onas-facts-top: var(--ev-space-lg); }
+}
+
+:root {
+  --ev-callback-bg: radial-gradient(70% 110% at 0% 0%, rgba(110, 79, 246, 0.32) 0%, rgba(110, 79, 246, 0) 70%), radial-gradient(60% 80% at 40% 110%, rgba(63, 211, 160, 0.1) 0%, rgba(63, 211, 160, 0) 70%), #1E1A33;
+  --ev-callback-radius: 22px;
+  --ev-callback-photo-bg: #3A3459;
+  --ev-callback-pos-ct: 56% 40%;
+  --ev-callback-pos-pt: 50% 45%;
+  --ev-callback-photo-min: 420px;
+  --ev-callback-photo-min-t: 340px;
+  --ev-callback-pad: 36px;
+  --ev-callback-lead: 15px;
+  --ev-callback-consent: 14px;
+  --ev-callback-btn: 52px;
+  --ev-kont-big: 26px;
+  --ev-kont-big-leading: 1.15;
+}
+@media (max-width: 992px) {
+  :root { --ev-callback-pad: var(--ev-space-3xl) var(--ev-space-2xl); --ev-kont-big: 20px; --ev-callback-pos-ct: 56% 30%; --ev-callback-pos-pt: 50% 40%; }
+}
+@media (max-width: 767px) {
+  :root { --ev-callback-consent: 13.5px; --ev-callback-pad: var(--ev-space-2xl) var(--ev-space-xl); --ev-kont-big: 22px; --ev-kont-msg-h: 48px; }
+}
+
+:root { --ev-voprosy-top: 88px; }
+@media (max-width: 992px) {
+  :root { --ev-voprosy-top: var(--ev-space-8xl); }
+}
+
+:root {
+  --ev-otz-rates-top: var(--ev-space-2xl);
+  --ev-otz-min: 288px;
+  --ev-otz-rates-gap: var(--ev-space-sm-plus);
+  --ev-otz-rates-h: 44px;
+  --ev-otz-rates-font: 15px;
+  --ev-otz-star-s: 14px;
+  --ev-otz-star: 15px;
+  --ev-otz-pad: 22px 22px 18px;
+  --ev-otz-ava: 44px;
+  --ev-otz-ava-font: 17px;
+  --ev-otz-text-leading: 1.55;
+  --ev-otz-off: #A09DB0;
+  --ev-otz-ava-1: linear-gradient(135deg, #B8A6FF 0%, #6E4FF6 100%);
+  --ev-otz-ava-2: linear-gradient(135deg, #74E8BF 0%, #22BE89 100%);
+  --ev-otz-ava-3: linear-gradient(135deg, #8E78FA 0%, #3FD3A0 100%);
+  --ev-otz-bar-h: 10px;
+  --ev-otz-bar-r: 5px;
+  --ev-otz-bar-name: 120px;
+  --ev-otz-bar-date: 72px;
+}
+@media (max-width: 767px) {
+  :root { --ev-otz-min: 0px; --ev-otz-rates-top: var(--ev-space-lg); --ev-otz-rates-gap: var(--ev-space-sm); --ev-otz-rates-h: 40px; --ev-otz-rates-font: 14px; --ev-otz-pad: var(--ev-space-xl) var(--ev-space-xl) var(--ev-space-lg); }
+}
+
+:root {
+  --ev-post-aside: 340px;
+  --ev-post-max: 720px;
+  --ev-post-gap: 18px;
+  --ev-post-font: 18px;
+  --ev-post-leading: 1.65;
+  --ev-post-lead: 22px;
+  --ev-post-lead-leading: 1.45;
+  --ev-post-h: 28px;
+  --ev-post-h-leading: 1.2;
+  --ev-post-h-top: var(--ev-space-3xl);
+  --ev-post-li-pad: 34px;
+  --ev-post-li-pad-n: 44px;
+  --ev-post-mark-top: 4px;
+  --ev-post-n-top: -1px;
+  --ev-post-sticky: 96px;
+  --ev-post-anchor: 96px;
+  --ev-post-cta-ink: rgba(255, 255, 255, 0.72);
+  --ev-post-author-px: 22px;
+  --ev-post-td: 16px;
+  --ev-post-toc-pad: 9px;
+  --ev-post-toc-font: 15px;
+  --ev-post-cta-flag: 36px;
+}
+@media (max-width: 767px) {
+  :root { --ev-post-gap: var(--ev-space-lg); --ev-post-font: 16px; --ev-post-lead: 18px; --ev-post-h: 22px; --ev-post-h-top: var(--ev-space-xl); --ev-post-mark-top: 2px; --ev-post-n-top: -3px; --ev-post-td: 14px; }
+}
+
+:root {
+  --ev-pt-ta: 72px;
+  --ev-pt-actions-top: var(--ev-space-3xl);
+  --ev-pt-actions-gap: 18px;
+  --ev-pt-title-m: 30px;
+}
+@media (max-width: 767px) {
+  :root { --ev-pt-actions-top: var(--ev-space-2xl); }
+}
+
+:root { --ev-doc-bar: #E9E7F2; --ev-doc-li-pad: 5px; }
+
+:root {
+  --ev-404-min: 560px;
+  --ev-404-sky-shade: linear-gradient(rgba(30, 26, 51, 0.45) 0%, rgba(30, 26, 51, 0.1) 40%, rgba(30, 26, 51, 0.2) 70%, #1E1A33 100%);
+  --ev-404-sky-pos: 50% 70%;
+  --ev-404-pad-top: 72px;
+  --ev-404-pad-bottom: var(--ev-space-10xl);
+  --ev-404-text: 505px;
+  --ev-404-text-top: var(--ev-space-xl);
+  --ev-404-num: 180px;
+  --ev-404-num-leading: 0.9;
+  --ev-404-num-tracking: -0.06em;
+  --ev-404-num-fill: linear-gradient(180deg, #FFFFFF 20%, rgba(255, 255, 255, 0.28) 100%);
+}
+@media (max-width: 767px) {
+  :root { --ev-404-min: 480px; --ev-404-pad-top: var(--ev-space-5xl); --ev-404-pad-bottom: var(--ev-space-8xl); --ev-404-text: none; --ev-404-text-top: var(--ev-space-md); --ev-404-num: 112px; }
+}
