@@ -222,6 +222,7 @@
 
   --ev-dlg-close-size: 44px;
   --ev-dlg-close-radius: var(--ev-radius-md);
+  --ev-close-size-s: var(--ev-space-4xl);
 
   --ev-header-pad: var(--ev-space-lg);
   --ev-header-pad-fixed: var(--ev-space-md);
@@ -273,7 +274,8 @@
   --ev-shadow-mcta: 0 18px 40px -14px rgba(30, 26, 51, 0.55);
   --ev-float-offset: var(--ev-space-xl);
 
-  --ev-cookie-width: 560px;
+  --ev-cookie-width: 720px;
+  --ev-cookie-lift: calc(var(--ev-float-offset) + var(--ev-btn-height-l) + var(--ev-space-md));
 
   --ev-dlg-width-m: 820px;
   --ev-pick-title: 24px;
@@ -823,7 +825,7 @@
     --ev-catalog-tools-mb: var(--ev-space-lg);
     --ev-catalog-tools-radius: 20px;
     --ev-catalog-region-h: 42px;
-    --ev-catalog-region-pad: var(--ev-space-sm-plus);
+    --ev-catalog-region-pad: clamp(var(--ev-space-xs), calc(var(--ev-space-xs) + (100vw - 320px) * 0.1), var(--ev-space-sm-plus));
     --ev-catalog-region-font: 13px;
     --ev-catalog-tile-radius: 20px;
     --ev-catalog-flag: 40px;

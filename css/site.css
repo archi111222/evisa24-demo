@@ -968,7 +968,7 @@
 .ev-page-hero__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ev-space-sm); padding-top: var(--ev-page-crumbs-top); font-size: var(--ev-page-crumbs-font); line-height: var(--ev-text-body-leading); color: var(--ev-page-crumbs-color); }
 .ev-page-hero__crumb { color: inherit; text-decoration: none; transition: color var(--ev-duration-base) var(--ev-ease); }
 .ev-page-hero__here { font-weight: var(--ev-font-weight-semibold); color: var(--ev-color-text-on-dark); }
-.ev-page-hero__title { max-width: var(--ev-page-title-max); margin: var(--ev-page-title-top) 0 0; font-size: var(--ev-page-title); line-height: var(--ev-page-title-leading); font-weight: var(--ev-font-weight-heavy); letter-spacing: var(--ev-page-title-tracking); text-wrap: balance; }
+.ev-page-hero__title { max-width: var(--ev-page-title-max); overflow-wrap: break-word; margin: var(--ev-page-title-top) 0 0; font-size: var(--ev-page-title); line-height: var(--ev-page-title-leading); font-weight: var(--ev-font-weight-heavy); letter-spacing: var(--ev-page-title-tracking); text-wrap: balance; }
 .ev-page-hero__lead { max-width: var(--ev-page-lead-max); margin: var(--ev-page-lead-top) 0 0; font-size: var(--ev-text-accent-size); line-height: var(--ev-text-body-leading); color: var(--ev-page-lead-color); text-wrap: pretty; }
 @media (hover: hover) {
   .ev-page-hero__crumb:hover { color: var(--ev-color-text-on-dark); }
