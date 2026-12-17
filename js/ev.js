@@ -725,6 +725,7 @@
           var f = el.closest('.ev-field'); if (f) f.removeAttribute('data-error'); var m = f && f.nextElementSibling; if (m && m.hasAttribute('data-anketa-err')) m.hidden = true;
         });
         [['edu', 'higher'], ['sex', 'F']].forEach(function (x) { var c = $('[data-yn="' + x[0] + '"] [data-val="' + x[1] + '"]', A); if (c && c.getAttribute('aria-pressed') !== 'true') c.click(); });
+        $$('[data-yn][data-required]', A).forEach(function (set) { if (!$('[aria-pressed="true"]', set)) { var c = $('[data-val]', set); if (c) c.click(); } });
         var cs = $('#consent', A); if (cs && !cs.checked) cs.click();
         [['passport', 'assets/anketa-passport-sample.webp', 'passport-anna.jpg'], ['photo', 'assets/anketa-photo-sample.webp', 'photo-anna.jpg']].forEach(function (x) {
           var inp = $('#file-' + x[0], A), up = $('#drop-' + x[0], A); if (!inp) return;
