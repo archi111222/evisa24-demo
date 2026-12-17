@@ -7,10 +7,10 @@
 
 .ev-country-cover { position: relative; isolation: isolate; padding-bottom: var(--ev-country-cover-tail); color: var(--ev-color-text-on-dark); }
 .ev-country-cover::before { content: ""; position: absolute; inset: var(--ev-topbar-height) 0 0; z-index: -1; border-radius: 0 0 var(--ev-radius-panel) var(--ev-radius-panel);
-  background: var(--ev-country-sky-shade), url("../assets/india-cover-sky.webp") var(--ev-country-sky-pos) / var(--ev-country-sky-size) no-repeat, var(--ev-color-bg-dark); filter: var(--ev-country-sky-filter); }
+  background: var(--ev-country-sky-shade), var(--ev-country-cover, url("../assets/india-cover-sky.webp")) var(--ev-country-sky-pos) / var(--ev-country-sky-size) no-repeat, var(--ev-color-bg-dark); filter: var(--ev-country-sky-filter); }
 .ev-country-hero { padding-bottom: var(--ev-country-hero-pad); }
 @container ev-site (min-width: 993px) and (max-width: 1240px) {
-  .ev-country-cover::before { background: var(--ev-country-sky-shade-m), url("../assets/india-cover-sky.webp") 100% 70% / cover no-repeat, var(--ev-color-bg-dark); }
+  .ev-country-cover::before { background: var(--ev-country-sky-shade-m), var(--ev-country-cover, url("../assets/india-cover-sky.webp")) 100% 70% / cover no-repeat, var(--ev-color-bg-dark); }
 }
 .ev-country-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr; column-gap: var(--ev-space-5xl); row-gap: var(--ev-space-xl); }
 .ev-country-hero__crumbs { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ev-space-xs) var(--ev-space-sm); padding-top: var(--ev-space-md); font-size: var(--ev-text-small-size); color: var(--ev-color-text-on-dark-secondary); }
@@ -468,3 +468,6 @@
 @media (hover: hover) {
   .ev-proto__btn:hover { background: var(--ev-color-glass-bg-hover); }
 }
+
+.ev-country-page[data-country="thailand"] { --ev-country-cover: url("../assets/thailand-cover-sky.webp"); }
+.ev-country-page[data-country="vietnam"] { --ev-country-cover: url("../assets/vietnam-cover-sky.webp"); }

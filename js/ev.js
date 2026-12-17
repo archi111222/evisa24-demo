@@ -471,16 +471,23 @@
     function val(name) { var b = $('[data-yn="' + name + '"] [aria-pressed="true"]', A); return b ? b.getAttribute('data-val') : ''; }
     function txt(name) { var b = $('[data-yn="' + name + '"] [aria-pressed="true"]', A); return b ? b.textContent.trim() : ''; }
     function visa() { return $('input[name="visa"]:checked', A); }
-    function urgent() { var t = $('input[name="tariff"]:checked', A); return t && t.value === 'urgent'; }
+
+    function tariff() { return $('input[name="tariff"]:checked', A); }
+    function addNow() { var t = tariff(); return t ? Number(t.getAttribute('data-add') || 0) : 0; }
+    function urgent() { return addNow() > 0; }
+    function termNow() { var t = tariff(); return (t && t.getAttribute('data-term')) || A.getAttribute('data-term-default') || ''; }
+    function tname() { var t = tariff(); return t ? (t.getAttribute('data-tname') || '') : ''; }
+    function stepNum(id) { var st = $('[data-step-id="' + id + '"]', A); return st ? Number(st.getAttribute('data-step')) : 0; }
+    var total = Number(A.getAttribute('data-steps-total') || 6);
 
     function summary() {
-      var v = visa(), add = urgent() ? 1800 : 0, price = v ? Number(v.getAttribute('data-price')) : 0;
+      var v = visa(), add = addNow(), price = v ? Number(v.getAttribute('data-price')) : 0;
       var total = price ? money(price + add) : 'Цену назовёт менеджер';
       var purpose = val('purpose'), pname = { tourist: 'Туристическая', business: 'Бизнес-виза', medical: 'Медицинская виза' }[purpose] || '';
       var card = v ? v.getAttribute('data-card').replace(/&nbsp;/g, ' ') : '';
       $$('[data-total]', A).forEach(function (e) { e.textContent = total; e.toggleAttribute('data-none', !price); });
-      $$('[data-term-current]', A).forEach(function (e) { e.textContent = urgent() ? '1–2 рабочих дня' : '3–7 рабочих дней'; });
-      var st = $('[data-sum-type]', A); if (st) st.textContent = (purpose === 'tourist' ? pname + ', ' + card : card) + ' · ' + (urgent() ? 'срочное' : 'обычное') + ' оформление';
+      $$('[data-term-current]', A).forEach(function (e) { e.textContent = termNow(); });
+      var st = $('[data-sum-type]', A); if (st) st.textContent = (purpose === 'tourist' ? pname + ', ' + card : card) + (tariff() ? ' · ' + (urgent() ? 'срочное' : 'обычное') + ' оформление' : '');
       var tg = $('[data-sum-tag]', A); if (tg) tg.textContent = purpose === 'tourist' ? 'Туризм · ' + card : card;
       var line = $('[data-vf-line]', A); if (line && v) { line.textContent = v.getAttribute('data-line').replace(/&nbsp;/g, ' '); line.hidden = !v.getAttribute('data-line'); }
       var ex = $('[data-vf-extra]', A), ext = v ? v.getAttribute('data-extra') : '';
@@ -488,6 +495,7 @@
       var lab = $('[data-visa-label]', A); if (lab) lab.textContent = purpose === 'tourist' ? 'Срок визы' : 'Виза';
       $$('.ev-opt', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
       $$('.ev-vcard', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
+      $$('[data-for-visa]', A).forEach(function (m) { m.hidden = !v || m.getAttribute('data-for-visa').split(',').indexOf(v.value) < 0; });
 
       var dx = $('#drop-extra', A); if (dx) { dx.hidden = !ext; var t = $('[data-up-title]', dx); if (t) t.textContent = purpose === 'business' ? 'Визитная карточка' : 'Письмо клиники'; var r = $('[data-up-reqs]', dx); if (r) r.textContent = ext.replace(/&nbsp;/g, ' '); }
       var dp = $('#drop-prev', A); if (dp) dp.hidden = val('prev') !== 'yes';
@@ -537,7 +545,7 @@
       $$('[data-yn][data-required]', step).filter(visible).forEach(function (set) {
         var good = !!$('[aria-pressed="true"]', set); if (show) $('[data-yn-msg]', set).hidden = good; if (!good && !first) first = $('[data-val]', set);
       });
-      if (step.getAttribute('data-step') === '5') {
+      if (step.getAttribute('data-step-id') === 'docs') {
         ['passport', 'photo'].forEach(function (k) {
           var up = $('#drop-' + k, step); if (!up) return;
           var good = up.hasAttribute('data-done') || ($('[data-up-later]', up) || {}).checked;
@@ -578,7 +586,7 @@
       none.hidden = wd >= 2; late.hidden = !(wd < 5 && wd >= 2 && !urgent());
     }
     var arr = $('#arrival', A); if (arr) arr.addEventListener('input', checkArrival);
-    $$('[data-urgent-pick]', A).forEach(function (b) { b.addEventListener('click', function () { var u = $('input[name="tariff"][value="urgent"]', A); u.checked = true; summary(); checkArrival(); }); });
+    $$('[data-urgent-pick]', A).forEach(function (b) { b.addEventListener('click', function () { var u = $('input[name="tariff"][data-add]', A); if (u) { u.checked = true; summary(); checkArrival(); } }); });
 
     $$('[data-upload]', A).forEach(function (up) {
       var inp = $('[data-up-input]', up);
@@ -593,7 +601,7 @@
         if (img) { var isImg = !!url; if (isImg) img.src = url; img.hidden = !isImg; if (file) file.hidden = isImg; if (sample) sample.hidden = true; if (rep) rep.hidden = false; }
         var badge = $('[data-up-badge]', up), cap = $('[data-up-cap]', up), pick = $('[data-up-pick]', up);
         if (badge) badge.textContent = '✓ Ваш файл'; if (cap) cap.hidden = true; if (pick && img) pick.hidden = true;
-        stepOk(steps[4], false) || ['pass-msg', 'files-msg'].forEach(function (id) { var m = document.getElementById(id); if (m) m.hidden = true; });
+        stepOk($('[data-step-id="docs"]', A), false) || ['pass-msg', 'files-msg'].forEach(function (id) { var m = document.getElementById(id); if (m) m.hidden = true; });
         ready();
       }
       up._show = showFile;
@@ -601,36 +609,56 @@
     });
 
     function review() {
-
       var f = function (id) { var e = $('#' + id, A); return e ? e.value.trim() : ''; };
+      var has = function (id) { return !!$('#' + id, A); }, hasYn = function (n) { return !!$('[data-yn="' + n + '"]', A); };
+      var rl = function (n, dflt) { var e = $('[data-yn="' + n + '"]', A) || $('#' + n, A); return (e && e.getAttribute('data-rl')) || dflt; };
+      var lbl = function (id, dflt) { var e = $('#' + id, A), l = e && e.closest('.ev-field') && $('.ev-field__label', e.closest('.ev-field')); return l ? l.textContent.trim() : dflt; };
       var date = function (id) { return f(id) || '—'; };
       var up = function (id, done, later) { var u = $('#drop-' + id, A); return u && u.hasAttribute('data-done') ? done : ($('#' + id + '-later', A) || {}).checked ? 'Пришлю на почту' : (later || '—'); };
       var jobMore = [f('jobtitle'), f('company')].filter(Boolean).join(', ');
       var job = txt('job') + (['work', 'biz'].indexOf(val('job')) >= 0 && jobMore ? ': ' + jobMore : '');
       var who = val('who') === 'agency' ? 'Турагентство «' + (f('agency') || '—') + '», туристу не звоним' : val('who') === 'other' ? 'За другого человека, сам не едет' : 'За себя';
-      var docs = [['Фамилия и имя', [f('surname'), f('given')].join(' ').trim()], ['Дата рождения', date('birth')], ['Пол', txt('sex') || '—'], ['Номер загранпаспорта', f('pnum')],
-                  ['Выдан', [f('pissue'), f('pplace')].filter(Boolean).join(', ')], ['Действует до', date('pexp')], ['Загранпаспорт', up('passport', 'Загружен')], ['Фото лица', up('photo', 'Загружено')]];
+      var covered = {}, mark = function () { for (var k = 0; k < arguments.length; k++) covered[arguments[k]] = true; };
+      var R = function (label, value, present) { return present === false ? null : [label, value]; };
+      mark('agency', 'jobtitle', 'company', 'pp-other', 'spouse', 'oldname', 'p2num', 'p2issue', 'prev-year', 'prev-visa', 'refusal', 'saarc-list', 'ref-name', 'ref-phone', 'stay');
+      var docs = [R('Фамилия и имя', [f('surname'), f('given')].join(' ').trim(), has('surname')), R('Дата рождения', date('birth'), has('birth')), R('Пол', txt('sex') || '—', hasYn('sex')), R('Номер загранпаспорта', f('pnum'), has('pnum')),
+                  R('Выдан', [f('pissue'), f('pplace')].filter(Boolean).join(', '), has('pissue') || has('pplace')), R('Действует до', date('pexp'), has('pexp')), R('Загранпаспорт', up('passport', 'Загружен'), !!$('#drop-passport', A)), R('Фото лица', up('photo', 'Загружено'), !!$('#drop-photo', A))];
+      mark('surname', 'given', 'birth', 'sex', 'pnum', 'pissue', 'pplace', 'pexp');
       var ex = $('#drop-extra', A);
       if (ex && !ex.hidden) { var et = $('[data-up-title]', ex); docs.push([et ? et.firstChild.textContent.trim() : 'Документ', up('extra', 'Загружено', 'Пришлю позже')]); }
-      if (val('prev') === 'yes') docs.push(['Прошлая виза', $('#drop-prev', A) && $('#drop-prev', A).hasAttribute('data-done') ? 'Фото загружено' : 'Без фото']);
+      if (val('prev') === 'yes' && $('#drop-prev', A)) docs.push(['Прошлая виза', $('#drop-prev', A).hasAttribute('data-done') ? 'Фото загружено' : 'Без фото']);
       var v = visa(), groups = [
-        ['Виза', 1, [['Паспорт', val('passport') === 'other' ? 'Другой страны: ' + (f('pp-other') || '—') : 'России'], ['Виза', v ? v.getAttribute('data-name').replace(/&nbsp;/g, ' ') : ''],
-                     ['Оформление', urgent() ? 'Срочное, 1–2 рабочих дня' : 'Обычное, 3–7 рабочих дней'], ['Итого', $('[data-total]', A).textContent + ', всё включено']]],
-        ['Контакты', 2, [['Имя', f('cname')], ['Кто оформляет', who], ['Телефон', f('phone') ? '+' + PH_BY[$('#phone', A).getAttribute('data-phone-mode') || 'ru'].code + ' ' + f('phone') : ''], ['Email', f('email')], ['Переписка', val('channel') || 'WhatsApp']]],
-        ['Поездка', 3, [['Въезд', date('arrival')]].concat(f('depart') ? [['Вылет', f('depart')]] : []).concat([['Аэропорт прилёта', f('port')], ['Города', f('cities')],
-                     ['Где остановитесь', val('hotel') === 'no' ? 'Пока не знаю — подскажет менеджер' : f('stay')], ['Контакт в Индии', val('ref') === 'yes' ? f('ref-name') + ', ' + f('ref-phone') : 'Уточнит менеджер']])],
-        ['О заявителе', 4, [[val('passport') === 'other' ? 'Удостоверение личности' : 'Внутренний паспорт', f('inner')], ['Адрес', f('addr')], ['Религия', f('religion')], ['Образование', txt('edu') || '—'],
-                     ['Меняли ФИО', val('namechg') === 'yes' ? 'Да, прежние: ' + f('oldname') : 'Нет'], ['Второй паспорт', val('pass2') === 'yes' ? f('p2num') + ', выдан ' + date('p2issue') : 'Нет'],
-                     ['Работа', job], ['Семья', txt('marital') + (val('marital') === 'married' ? ': ' + f('spouse') : '')], ['Отец', f('father') + ', ' + f('father-birth')], ['Мать', f('mother') + ', ' + f('mother-birth')],
-                     ['Бывали в Индии', val('prev') === 'yes' ? 'Да, ' + f('prev-year') : 'Нет'], ['Отказы', val('refused') === 'yes' ? 'Да: ' + f('refusal') : 'Нет'],
-                     ['Страны СААРК за 3 года', val('saarc') === 'yes' ? f('saarc-list') : 'Нет'], ['Страны за 10 лет', f('countries') || 'Не указали — уточнит менеджер']]],
-        ['Документы', 5, docs]];
+        ['Виза', 'visa', [R('Паспорт', val('passport') === 'other' ? 'Другой страны: ' + (f('pp-other') || '—') : 'России', hasYn('passport')), R('Виза', v ? v.getAttribute('data-name').replace(/&nbsp;/g, ' ') : ''),
+                     R('Оформление', tname() + ', ' + termNow(), !!tariff()), R('Итого', $('[data-total]', A).textContent + ', всё включено')]],
+        ['Контакты', 'contacts', [R('Имя', f('cname'), has('cname')), R('Кто оформляет', who, hasYn('who')), R('Телефон', f('phone') ? '+' + PH_BY[$('#phone', A).getAttribute('data-phone-mode') || 'ru'].code + ' ' + f('phone') : '', has('phone')), R('Email', f('email'), has('email')), R('Переписка', val('channel') || 'WhatsApp', hasYn('channel'))]],
+        ['Поездка', 'trip', [R('Въезд', date('arrival'), has('arrival'))].concat(f('depart') ? [['Вылет', f('depart')]] : []).concat([R(lbl('port', 'Аэропорт прилёта'), f('port'), has('port')), R('Города', f('cities'), has('cities')),
+                     R('Где остановитесь', val('hotel') === 'no' ? 'Пока не знаю — подскажет менеджер' : f('stay'), hasYn('hotel')), R(rl('ref', 'Контакт в стране'), val('ref') === 'yes' ? f('ref-name') + ', ' + f('ref-phone') : 'Уточнит менеджер', hasYn('ref'))])],
+        ['О заявителе', 'applicant', [R(val('passport') === 'other' ? 'Удостоверение личности' : 'Внутренний паспорт', f('inner'), has('inner')), R('Адрес', f('addr'), has('addr')), R('Религия', f('religion'), has('religion')), R('Образование', txt('edu') || '—', hasYn('edu')),
+                     R('Меняли ФИО', val('namechg') === 'yes' ? 'Да, прежние: ' + f('oldname') : 'Нет', hasYn('namechg')), R('Второй паспорт', val('pass2') === 'yes' ? f('p2num') + ', выдан ' + date('p2issue') : 'Нет', hasYn('pass2')),
+                     R('Работа', job, hasYn('job')), R('Семья', txt('marital') + (val('marital') === 'married' ? ': ' + f('spouse') : ''), hasYn('marital')), R('Отец', f('father') + ', ' + f('father-birth'), has('father')), R('Мать', f('mother') + ', ' + f('mother-birth'), has('mother')),
+                     R(rl('prev', 'Бывали раньше'), val('prev') === 'yes' ? 'Да' + (has('prev-year') ? ', ' + f('prev-year') : '') : 'Нет', hasYn('prev')), R('Отказы', val('refused') === 'yes' ? 'Да: ' + f('refusal') : 'Нет', hasYn('refused')),
+                     R('Страны СААРК за 3 года', val('saarc') === 'yes' ? f('saarc-list') : 'Нет', hasYn('saarc')), R('Страны за 10 лет', f('countries') || 'Не указали — уточнит менеджер', has('countries'))]],
+        ['Документы', 'docs', docs]];
+      mark('passport', 'visa', 'tariff', 'cname', 'who', 'phone', 'email', 'channel', 'consent', 'arrival', 'depart', 'port', 'cities', 'hotel', 'ref', 'inner', 'addr', 'religion', 'edu', 'namechg', 'pass2', 'job', 'marital', 'father', 'father-birth', 'mother', 'mother-birth', 'prev', 'refused', 'saarc', 'countries');
+
+      groups.forEach(function (g) {
+        var st = $('[data-step-id="' + g[1] + '"]', A); if (!st) return;
+        $$('.ev-field, [data-yn]', st).forEach(function (el) {
+          if (el.closest('.ev-anketa__more[hidden]') || el.closest('[data-yn]') && el.closest('[data-yn]') !== el) return;
+          var inp = el.hasAttribute('data-yn') ? null : $('input, select, textarea', el), id = el.hasAttribute('data-yn') ? el.getAttribute('data-yn') : (inp && inp.id);
+          if (!id || covered[id] || (inp && inp.type === 'checkbox')) return;
+          var label = el.hasAttribute('data-yn') ? ($('.ev-anketa__label', el) || {}).textContent : ($('.ev-field__label', el) || {}).textContent;
+          var value = el.hasAttribute('data-yn') ? txt(id) : inp.value.trim();
+          if (label) g[2].push([label.trim(), value]); covered[id] = true;
+        });
+      });
       var box = $('[data-review]', A); box.innerHTML = '';
       groups.forEach(function (g) {
+        var rows = g[2].filter(Boolean), n = stepNum(g[1]); if (!rows.length || !n) return;
         var d = document.createElement('div'); d.className = 'ev-anketa__rev';
-        d.innerHTML = '<div class="ev-anketa__rev-head"><b class="ev-anketa__rev-t"></b><button type="button" class="ev-anketa__link" data-goto="' + g[1] + '">Изменить</button></div><dl class="ev-kv ev-anketa__rev-kv"></dl>';
+        d.innerHTML = '<div class="ev-anketa__rev-head"><b class="ev-anketa__rev-t"></b><button type="button" class="ev-anketa__link" data-goto="' + n + '">Изменить</button></div><dl class="ev-kv ev-anketa__rev-kv"></dl>';
         $('b', d).textContent = g[0];
-        g[2].forEach(function (r) { var row = document.createElement('div'); row.className = 'ev-kv__row'; row.innerHTML = '<dt class="ev-kv__k"></dt><dd class="ev-kv__v"></dd>'; row.firstChild.textContent = r[0]; row.lastChild.textContent = r[1] || '—'; $('dl', d).appendChild(row); });
+        rows.forEach(function (r) { var row = document.createElement('div'); row.className = 'ev-kv__row'; row.innerHTML = '<dt class="ev-kv__k"></dt><dd class="ev-kv__v"></dd>'; row.firstChild.textContent = r[0]; row.lastChild.textContent = r[1] || '—'; $('dl', d).appendChild(row); });
         box.appendChild(d);
       });
       var ch = val('channel') || 'WhatsApp'; $('[data-send-hint]', A).innerHTML = '<b>Платить сейчас не&nbsp;нужно.</b> Менеджер проверит анкету и&nbsp;пришлёт ссылку на&nbsp;оплату в&nbsp;' + ch + '.';
@@ -640,13 +668,13 @@
     function go(n, quiet) {
       cur = n; steps.forEach(function (s) { s.hidden = Number(s.getAttribute('data-step')) !== n; });
       document.body.toggleAttribute('data-flow', n > 1);
-      if (n === 6) review();
+      if (n === total) review();
       $$('[data-plist]', A).forEach(function (li) { var k = Number(li.getAttribute('data-plist')); li.toggleAttribute('data-done', k < n); li.toggleAttribute('data-now', k === n); });
       $$('[data-bars] span', A).forEach(function (b, k) { b.toggleAttribute('data-on', k < n); });
-      var names = ['Виза и срок', 'Контакты', 'Поездка', 'О заявителе', 'Документы', 'Проверка анкеты'];
-      var c = $('[data-step-count]', A); if (c) c.textContent = n <= 6 ? n + '/6' : '';
-      var s = $('[data-sum-step]', A); if (s) s.textContent = n <= 6 ? 'Шаг ' + n + ' из 6 · ' + names[n - 1] : '';
-      var nx = $('[data-next]', steps[n - 1]); if (nx && back6 && n < 6) $('.ev-anketa__next-lbl', nx).textContent = 'Вернуться к проверке';
+      var name = steps[n - 1] ? steps[n - 1].getAttribute('data-title') : '';
+      var c = $('[data-step-count]', A); if (c) c.textContent = n <= total ? n + '/' + total : '';
+      var s = $('[data-sum-step]', A); if (s) s.textContent = n <= total ? 'Шаг ' + n + ' из ' + total + ' · ' + name : '';
+      var nx = $('[data-next]', steps[n - 1]); if (nx && back6 && n < total) $('.ev-anketa__next-lbl', nx).textContent = 'Вернуться к проверке';
       if (!quiet) window.scrollTo({ top: n > 1 ? 0 : A.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
       ready(); fitNext();
     }
@@ -654,7 +682,7 @@
       b.addEventListener('click', function () {
         var st = steps[cur - 1], bad = stepOk(st, true);
         if (bad) { bad.focus({ preventScroll: true }); bad.scrollIntoView({ block: 'center', behavior: calmNow() ? 'auto' : 'smooth' }); return; }
-        go(back6 ? 6 : cur + 1);
+        go(back6 ? total : cur + 1);
       });
     });
     $$('[data-back]', A).forEach(function (b) { b.addEventListener('click', function () { back6 = false; if (cur > 1) go(cur - 1); }); });
@@ -665,10 +693,10 @@
       var ch = val('channel') || 'WhatsApp', ph = ($('#phone', A) || {}).value || '', em = ($('#email', A) || {}).value || '';
       $('[data-stay-touch]', A).textContent = 'Менеджер напишет в ' + ch + ', позвонит на ' + (ph ? '+7 ' + ph : 'ваш телефон') + ' или ответит на почту ' + em + ', если нужно что-то уточнить.';
       $('[data-next-pay]', A).textContent = 'В ' + ch + '. Сумма — ' + $('[data-total]', A).textContent + ', как на первом шаге.'; $('[data-next-visa]', A).textContent = 'На ' + em + '.';
-      back6 = false; go(7);
+      back6 = false; go(total + 1);
     });
     var more = $('[data-one-more]', A); if (more) more.addEventListener('click', function () {
-      $$('[data-step="3"] input, [data-step="4"] input, [data-step="5"] input', A).forEach(function (i) { if (i.type === 'checkbox') i.checked = false; else if (i.type !== 'radio' && i.type !== 'file') i.value = ''; });
+      $$('[data-step-id="trip"] input, [data-step-id="applicant"] input, [data-step-id="docs"] input', A).forEach(function (i) { if (i.type === 'checkbox') i.checked = false; else if (i.type !== 'radio' && i.type !== 'file') i.value = ''; });
       $$('[data-upload]', A).forEach(function (u) {
         u.removeAttribute('data-done'); var x;
         if ((x = $('[data-up-done]', u))) x.hidden = true; if ((x = $('[data-up-img]', u))) x.hidden = true; if ((x = $('[data-up-file]', u))) x.hidden = true;
@@ -688,6 +716,8 @@
           religion: 'Христианство', surname: 'IVANOVA', given: 'ANNA', birth: '12.04.1990', pnum: '75 1234567', pplace: 'MOSCOW', pissue: '15.03.2022', pexp: '15.03.2032',
           father: 'Иванов Сергей', 'father-birth': 'Тула, Россия', mother: 'Иванова Ольга', 'mother-birth': 'Тула, Россия',
           port: 'Гоа', cities: 'Гоа, Дели', stay: 'Hotel Imperial, New Delhi', countries: 'Турция, ОАЭ, Таиланд' };
+        var demo = {}; try { demo = JSON.parse(A.getAttribute('data-demo') || '{}'); } catch (e) {}
+        for (var dk in demo) if (Object.prototype.hasOwnProperty.call(demo, dk)) vals[dk] = demo[dk];
         Object.keys(vals).forEach(function (id) {
           var el = $('#' + id, A); if (!el) return;
           if (el.tagName === 'SELECT') { [].forEach.call(el.options, function (o, i) { if (o.text === vals[id]) el.selectedIndex = i; }); } else el.value = vals[id];
