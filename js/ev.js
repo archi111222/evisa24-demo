@@ -194,6 +194,12 @@
       if (!ok) { if (tel) tel.focus(); return; }
 
       f.setAttribute('data-sent', '');
+      var dlg = $('[data-lead]'); if (!dlg) return;
+      var lt = $('[data-lead-form] input[type="tel"]', dlg);
+      if (lt && (lt.getAttribute('data-phone-mode') || 'ru') === (tel.getAttribute('data-phone-mode') || 'ru')) { lt.value = tel.value; lt.dispatchEvent(new Event('input', { bubbles: true })); }
+      var m = f.closest('dialog'); if (m && m !== dlg) closeDlg(m);
+      var lform = $('[data-lead-form]', dlg), lok = $('[data-lead-ok]', dlg); if (lform) lform.hidden = false; if (lok) lok.hidden = true;
+      openDlg(dlg);
     });
     if (tel) tel.addEventListener('input', function () { f.removeAttribute('data-error'); });
   });
@@ -475,7 +481,7 @@
     function tariff() { return $('input[name="tariff"]:checked', A); }
     function addNow() { var t = tariff(); return t ? Number(t.getAttribute('data-add') || 0) : 0; }
     function urgent() { return addNow() > 0; }
-    function termNow() { var t = tariff(); return (t && t.getAttribute('data-term')) || A.getAttribute('data-term-default') || ''; }
+    function termNow() { var t = tariff(), x = t && t.getAttribute('data-term'); if (x) return x; if (urgent()) return 'без очереди'; return A.getAttribute('data-term-default') || ''; }
     function tname() { var t = tariff(); return t ? (t.getAttribute('data-tname') || '') : ''; }
     function stepNum(id) { var st = $('[data-step-id="' + id + '"]', A); return st ? Number(st.getAttribute('data-step')) : 0; }
     var total = Number(A.getAttribute('data-steps-total') || 6);
@@ -487,8 +493,11 @@
       var card = v ? v.getAttribute('data-card').replace(/&nbsp;/g, ' ') : '';
       $$('[data-total]', A).forEach(function (e) { e.textContent = total; e.toggleAttribute('data-none', !price); });
       $$('[data-term-current]', A).forEach(function (e) { e.textContent = termNow(); });
-      var st = $('[data-sum-type]', A); if (st) st.textContent = (purpose === 'tourist' ? pname + ', ' + card : card) + (tariff() ? ' · ' + (urgent() ? 'срочное' : 'обычное') + ' оформление' : '');
-      var tg = $('[data-sum-tag]', A); if (tg) tg.textContent = purpose === 'tourist' ? 'Туризм · ' + card : card;
+
+      var vname = purpose === 'tourist' && pname && $('[data-yn="purpose"]', A) ? pname + ', ' + card : card;
+      var sc = $('[data-sum-card]', A); if (sc) sc.textContent = vname;
+      var st = $('[data-sum-type]', A); if (st) st.textContent = urgent() ? 'Срочное оформление' : 'Обычное оформление';
+      var tg = $('[data-sum-tag]', A); if (tg) tg.textContent = vname;
       var line = $('[data-vf-line]', A); if (line && v) { line.textContent = v.getAttribute('data-line').replace(/&nbsp;/g, ' '); line.hidden = !v.getAttribute('data-line'); }
       var ex = $('[data-vf-extra]', A), ext = v ? v.getAttribute('data-extra') : '';
       if (ex) { ex.hidden = !ext; $('[data-vf-extra-text]', A).textContent = ext.replace(/&nbsp;/g, ' '); }
@@ -709,14 +718,14 @@
 
     $$('[data-proto-fill]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var p2 = function (n) { return (n < 10 ? '0' : '') + n; }, arr = new Date(); arr.setDate(arr.getDate() + 21);
+        var demo = {}; try { demo = JSON.parse(A.getAttribute('data-demo') || '{}'); } catch (e) {}
+        var p2 = function (n) { return (n < 10 ? '0' : '') + n; }, arr = new Date(); arr.setDate(arr.getDate() + (Number(demo.arrival_days) || 21)); delete demo.arrival_days;
         var kz = val('passport') === 'other';
         var vals = { arrival: p2(arr.getDate()) + '.' + p2(arr.getMonth() + 1) + '.' + arr.getFullYear(), phone: '(900) 000-00-00', email: 'anna@mail.ru', cname: 'Анна',
           inner: kz ? '900101300123' : '4510 123456', addr: 'Москва, ул. Лесная, д. 5, кв. 12', jobtitle: 'Бухгалтер', company: 'ООО «Ромашка», Москва',
           religion: 'Христианство', surname: 'IVANOVA', given: 'ANNA', birth: '12.04.1990', pnum: '75 1234567', pplace: 'MOSCOW', pissue: '15.03.2022', pexp: '15.03.2032',
           father: 'Иванов Сергей', 'father-birth': 'Тула, Россия', mother: 'Иванова Ольга', 'mother-birth': 'Тула, Россия',
           port: 'Гоа', cities: 'Гоа, Дели', stay: 'Hotel Imperial, New Delhi', countries: 'Турция, ОАЭ, Таиланд' };
-        var demo = {}; try { demo = JSON.parse(A.getAttribute('data-demo') || '{}'); } catch (e) {}
         for (var dk in demo) if (Object.prototype.hasOwnProperty.call(demo, dk)) vals[dk] = demo[dk];
         Object.keys(vals).forEach(function (id) {
           var el = $('#' + id, A); if (!el) return;

@@ -1,4 +1,4 @@
-.ev-home-cover { position: relative; isolation: isolate; color: var(--ev-color-text-on-dark); }
+.ev-home-cover { position: relative; z-index: var(--ev-z-cover); isolation: isolate; color: var(--ev-color-text-on-dark); }
 
 .ev-home-cover::before { content: ""; position: absolute; inset: var(--ev-topbar-height) 0 0; z-index: -1; border-radius: 0 0 var(--ev-radius-panel) var(--ev-radius-panel); background: var(--ev-home-sky-shade), url("../assets/cover-night-sky.webp") var(--ev-home-sky-pos) / var(--ev-home-sky-size) no-repeat, var(--ev-color-bg-dark); pointer-events: none; }
 

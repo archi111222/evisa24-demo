@@ -5,7 +5,7 @@
 .ev-country-page[data-flow] .ev-sticky { --ev-topbar-height: 0px; }
 .ev-country-page[data-flow] .ev-sticky .ev-header__top { display: none; }
 
-.ev-country-cover { position: relative; isolation: isolate; padding-bottom: var(--ev-country-cover-tail); color: var(--ev-color-text-on-dark); }
+.ev-country-cover { position: relative; z-index: var(--ev-z-cover); isolation: isolate; padding-bottom: var(--ev-country-cover-tail); color: var(--ev-color-text-on-dark); }
 .ev-country-cover::before { content: ""; position: absolute; inset: var(--ev-topbar-height) 0 0; z-index: -1; border-radius: 0 0 var(--ev-radius-panel) var(--ev-radius-panel);
   background: var(--ev-country-sky-shade), var(--ev-country-cover, url("../assets/india-cover-sky.webp")) var(--ev-country-sky-pos) / var(--ev-country-sky-size) no-repeat, var(--ev-color-bg-dark); filter: var(--ev-country-sky-filter); }
 .ev-country-hero { padding-bottom: var(--ev-country-hero-pad); }
@@ -150,11 +150,11 @@
 .ev-anketa__summary, .ev-anketa__askcard { display: grid; gap: var(--ev-space-xl); padding: var(--ev-space-4xl); border-radius: var(--ev-radius-card); background: var(--ev-color-bg-card); box-shadow: var(--ev-shadow-card); }
 .ev-anketa__askcard { gap: var(--ev-space-md); padding: var(--ev-space-2xl); background: var(--ev-anketa-ask-bg); }
 .ev-anketa__tel { padding-top: var(--ev-space-lg); border-top: 1px solid var(--ev-color-line); }
-.ev-anketa__sum-head { display: flex; align-items: flex-start; gap: var(--ev-space-lg); }
-.ev-anketa__sum-flag { width: var(--ev-btn-height-s); height: var(--ev-btn-height-s); flex: none; border-radius: var(--ev-radius-sm); }
-.ev-anketa__sum-names { display: grid; min-width: 0; }
-.ev-anketa__sum-country { font-size: var(--ev-text-title-m-size); line-height: var(--ev-text-title-m-leading); font-weight: var(--ev-font-weight-heavy); }
-.ev-anketa__sum-type { font-size: var(--ev-text-small-size); line-height: var(--ev-text-accent-leading); color: var(--ev-color-text-secondary); }
+.ev-anketa__sum-head { display: flow-root; }
+.ev-anketa__sum-flag { float: left; width: var(--ev-btn-height-s); height: var(--ev-btn-height-s); margin-right: var(--ev-space-lg); flex: none; border-radius: var(--ev-radius-sm); }
+.ev-anketa__sum-names { display: block; min-width: 0; }
+.ev-anketa__sum-country { display: block; font-size: var(--ev-text-accent-size); line-height: var(--ev-text-accent-leading); font-weight: var(--ev-font-weight-heavy); text-wrap: balance; }
+.ev-anketa__sum-type { display: block; font-size: var(--ev-text-small-size); line-height: var(--ev-text-accent-leading); color: var(--ev-color-text-secondary); }
 .ev-anketa__sum-tag, .ev-anketa__sum-count, .ev-anketa__sum-m { display: none; }
 .ev-anketa__bars { display: none; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--ev-space-sm); }
 .ev-anketa__bar { height: var(--ev-space-2xs); border-radius: var(--ev-radius-pill); background: var(--ev-color-line); }
@@ -214,13 +214,13 @@
 .ev-anketa__link { justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--ev-font-weight-bold); color: var(--ev-color-link); text-decoration: underline; text-underline-offset: var(--ev-space-3xs); cursor: pointer; }
 
 .ev-anketa__vcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ev-space-md); }
-.ev-vcard { position: relative; display: grid; align-content: start; gap: var(--ev-space-2xs); padding: var(--ev-space-lg); border-radius: var(--ev-radius-lg); background: var(--ev-color-bg-muted); cursor: pointer; transition: background-color var(--ev-duration-fast) var(--ev-ease), box-shadow var(--ev-duration-fast) var(--ev-ease); }
+.ev-vcard { position: relative; display: flex; flex-direction: column; gap: var(--ev-space-2xs); padding: var(--ev-space-lg); border-radius: var(--ev-radius-lg); background: var(--ev-color-bg-muted); cursor: pointer; transition: background-color var(--ev-duration-fast) var(--ev-ease), box-shadow var(--ev-duration-fast) var(--ev-ease); }
 .ev-vcard[data-on] { background: var(--ev-color-bg-card); box-shadow: inset 0 0 0 var(--ev-anketa-sel-ring) var(--ev-color-text); }
 .ev-vcard__input { position: absolute; opacity: 0; pointer-events: none; }
 .ev-vcard__name { display: flex; align-items: center; justify-content: space-between; gap: var(--ev-space-sm); min-width: 0; font-weight: var(--ev-font-weight-bold); }
 .ev-vcard__pop { padding: 1px var(--ev-space-sm); border-radius: var(--ev-radius-pill); background: var(--ev-anketa-pop-bg); color: var(--ev-color-text-label); font-size: var(--ev-anketa-pop-size); line-height: var(--ev-text-accent-leading); font-weight: var(--ev-font-weight-bold); white-space: nowrap; }
 .ev-vcard__stay { font-size: var(--ev-text-small-size); line-height: var(--ev-text-accent-leading); color: var(--ev-color-text-secondary); }
-.ev-vcard__price { margin-top: var(--ev-space-sm); font-size: var(--ev-text-accent-size); line-height: var(--ev-text-accent-leading); font-weight: var(--ev-font-weight-heavy); font-variant-numeric: tabular-nums; }
+.ev-vcard__price { margin-top: auto; padding-top: var(--ev-space-sm);    font-size: var(--ev-text-accent-size); line-height: var(--ev-text-accent-leading); font-weight: var(--ev-font-weight-heavy); font-variant-numeric: tabular-nums; }
 
 .ev-vcard__price_none, .ev-anketa__total-v[data-none], .ev-anketa__sum-big[data-none], .ev-anketa__sum-total[data-none] { font-size: var(--ev-text-caption-size); line-height: var(--ev-text-caption-leading); font-weight: var(--ev-font-weight-regular); color: var(--ev-color-text-secondary); font-variant-numeric: normal; }
 .ev-anketa__sum-big[data-none] { text-align: right; }
@@ -347,10 +347,10 @@
 .ev-anketa__only-m { display: none; }
 @container ev-step (max-width: 620px) {
   .ev-anketa__vcards, .ev-anketa__opts { grid-template-columns: minmax(0, 1fr); gap: var(--ev-space-sm); }
-  .ev-vcard { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top price" "meta price"; align-items: center; column-gap: var(--ev-space-md); padding: var(--ev-space-md) var(--ev-space-lg); }
-  .ev-vcard__name { grid-area: top; justify-content: flex-start; flex-wrap: wrap; row-gap: var(--ev-space-2xs); white-space: nowrap; }
+  .ev-vcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top price" "meta price"; align-items: center; column-gap: var(--ev-space-md); padding: var(--ev-space-md) var(--ev-space-lg); }
+  .ev-vcard__name { grid-area: top; justify-content: flex-start; flex-wrap: wrap; row-gap: var(--ev-space-2xs); }
   .ev-vcard__stay { grid-area: meta; }
-  .ev-vcard__price { grid-area: price; margin-top: 0; }
+  .ev-vcard__price { grid-area: price; margin-top: 0; padding-top: 0; }
 }
 @media (max-width: 992px) {
   .ev-anketa__flow { grid-template-columns: minmax(0, 1fr); }
@@ -362,8 +362,8 @@
 
   .ev-anketa__side { top: 0; z-index: 20; }
   .ev-anketa__summary { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ev-space-sm) var(--ev-space-md); padding: var(--ev-space-md) var(--ev-space-lg); border-radius: var(--ev-radius-lg); box-shadow: var(--ev-anketa-bar-shadow); }
-  .ev-anketa__sum-head { grid-column: 1; grid-row: 1; align-items: center; gap: var(--ev-space-sm); }
-  .ev-anketa__sum-flag { width: var(--ev-anketa-bar-flag); height: var(--ev-anketa-bar-flag); border-radius: var(--ev-anketa-bar-flag-r); }
+  .ev-anketa__sum-head { display: flex; grid-column: 1; grid-row: 1; align-items: center; gap: var(--ev-space-sm); }
+  .ev-anketa__sum-flag { float: none; margin-right: 0; width: var(--ev-anketa-bar-flag); height: var(--ev-anketa-bar-flag); border-radius: var(--ev-anketa-bar-flag-r); }
   .ev-anketa__sum-country, .ev-anketa__sum-type { display: none; }
   .ev-anketa__sum-tag { display: block; font-size: var(--ev-text-body-s-size); line-height: 1.25; font-weight: var(--ev-font-weight-bold); }
   .ev-anketa__sum-m { display: contents; }
@@ -469,5 +469,14 @@
   .ev-proto__btn:hover { background: var(--ev-color-glass-bg-hover); }
 }
 
+.ev-country-page[data-country="bahrain"] { --ev-country-cover: url("../assets/bahrain-cover-sky.webp"); }
+.ev-country-page[data-country="egypt"] { --ev-country-cover: url("../assets/egypt-cover-sky.webp"); }
+.ev-country-page[data-country="indonesia"] { --ev-country-cover: url("../assets/indonesia-cover-sky.webp"); }
+.ev-country-page[data-country="israel"] { --ev-country-cover: url("../assets/israel-cover-sky.webp"); }
+.ev-country-page[data-country="cambodia"] { --ev-country-cover: url("../assets/cambodia-cover-sky.webp"); }
+.ev-country-page[data-country="korea"] { --ev-country-cover: url("../assets/korea-cover-sky.webp"); }
+.ev-country-page[data-country="sri-lanka"] { --ev-country-cover: url("../assets/sri-lanka-cover-sky.webp"); }
+.ev-country-page[data-country="saudi-arabia"] { --ev-country-cover: url("../assets/saudi-arabia-cover-sky.webp"); }
+.ev-country-page[data-country="togo"] { --ev-country-cover: url("../assets/togo-cover-sky.webp"); }
 .ev-country-page[data-country="thailand"] { --ev-country-cover: url("../assets/thailand-cover-sky.webp"); }
 .ev-country-page[data-country="vietnam"] { --ev-country-cover: url("../assets/vietnam-cover-sky.webp"); }

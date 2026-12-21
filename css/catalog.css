@@ -1,4 +1,4 @@
-.ev-catalog { position: relative; margin-top: calc(-1 * var(--ev-catalog-overlap)); }
+.ev-catalog { position: relative; z-index: var(--ev-z-cover); margin-top: calc(-1 * var(--ev-catalog-overlap)); }
 
 .ev-page-hero_tools .ev-page-hero__in { padding-bottom: var(--ev-page-hero-pad-tools); }
 

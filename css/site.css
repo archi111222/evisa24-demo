@@ -962,7 +962,7 @@
   .ev-about__card_map .ev-about__d { max-width: none; }
 }
 
-.ev-page-cover { position: relative; isolation: isolate; padding-bottom: var(--ev-page-cover-tail); color: var(--ev-color-text-on-dark); }
+.ev-page-cover { position: relative; z-index: var(--ev-z-cover); isolation: isolate; padding-bottom: var(--ev-page-cover-tail); color: var(--ev-color-text-on-dark); }
 .ev-page-cover::before { content: ""; position: absolute; inset: var(--ev-topbar-height) 0 0; z-index: -1; border-radius: 0 0 var(--ev-radius-panel) var(--ev-radius-panel); background: var(--ev-page-sky-shade), url("../assets/cover-night-sky.webp") var(--ev-page-sky-pos) / var(--ev-page-sky-size) no-repeat, var(--ev-color-bg-dark); }
 .ev-page-hero__in { padding-bottom: var(--ev-page-hero-pad); }
 .ev-page-hero__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ev-space-sm); padding-top: var(--ev-page-crumbs-top); font-size: var(--ev-page-crumbs-font); line-height: var(--ev-text-body-leading); color: var(--ev-page-crumbs-color); }
@@ -1002,6 +1002,7 @@
 
 .ev-need__h { max-width: var(--ev-need-h); margin: 0 0 var(--ev-space-2xl); text-wrap: balance; }
 .ev-need__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ev-space-sm-plus); margin: 0; padding: 0; list-style: none; }
+.ev-need__list_cols_3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ev-need__card { display: grid; align-content: start; gap: var(--ev-space-sm); min-width: 0; padding: var(--ev-space-lg) var(--ev-space-lg) var(--ev-space-2xl); border-radius: var(--ev-radius-card); background: var(--ev-color-bg-card); box-shadow: var(--ev-country-sample-shadow); }
 .ev-need__visual { min-width: 0; }
 .ev-need__title { padding-inline: var(--ev-space-sm); font-size: var(--ev-text-accent-size); line-height: var(--ev-text-accent-leading); font-weight: var(--ev-font-weight-bold); }
