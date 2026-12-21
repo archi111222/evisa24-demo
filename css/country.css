@@ -470,13 +470,34 @@
 }
 
 .ev-country-page[data-country="bahrain"] { --ev-country-cover: url("../assets/bahrain-cover-sky.webp"); }
+@container ev-site (min-width: 1241px) { .ev-country-page[data-country="bahrain"] .ev-country-cover { --ev-country-sky-pos: 100% 70%; } }
+@media (max-width: 992px) { .ev-country-page[data-country="bahrain"] .ev-country-cover { --ev-country-sky-pos: 90% 0; } }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="bahrain"] .ev-country-cover { --ev-country-cover: url("../assets/bahrain-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="egypt"] { --ev-country-cover: url("../assets/egypt-cover-sky.webp"); }
+@container ev-site (min-width: 1241px) { .ev-country-page[data-country="egypt"] .ev-country-cover { --ev-country-sky-pos: 100% 66%; } }
+@media (max-width: 992px) { .ev-country-page[data-country="egypt"] .ev-country-cover { --ev-country-sky-pos: 90% 0; } }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="egypt"] .ev-country-cover { --ev-country-cover: url("../assets/egypt-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="indonesia"] { --ev-country-cover: url("../assets/indonesia-cover-sky.webp"); }
+@container ev-site (min-width: 1241px) { .ev-country-page[data-country="indonesia"] .ev-country-cover { --ev-country-sky-pos: 100% 64%; } }
+@media (max-width: 992px) { .ev-country-page[data-country="indonesia"] .ev-country-cover { --ev-country-sky-pos: 90% 0; } }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="indonesia"] .ev-country-cover { --ev-country-cover: url("../assets/indonesia-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="israel"] { --ev-country-cover: url("../assets/israel-cover-sky.webp"); }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="israel"] .ev-country-cover { --ev-country-cover: url("../assets/israel-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% -8vw; } }
 .ev-country-page[data-country="cambodia"] { --ev-country-cover: url("../assets/cambodia-cover-sky.webp"); }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="cambodia"] .ev-country-cover { --ev-country-cover: url("../assets/cambodia-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% -15vw; } }
 .ev-country-page[data-country="korea"] { --ev-country-cover: url("../assets/korea-cover-sky.webp"); }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="korea"] .ev-country-cover { --ev-country-cover: url("../assets/korea-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="sri-lanka"] { --ev-country-cover: url("../assets/sri-lanka-cover-sky.webp"); }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="sri-lanka"] .ev-country-cover { --ev-country-cover: url("../assets/sri-lanka-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="saudi-arabia"] { --ev-country-cover: url("../assets/saudi-arabia-cover-sky.webp"); }
+@container ev-site (min-width: 1241px) { .ev-country-page[data-country="saudi-arabia"] .ev-country-cover { --ev-country-sky-pos: 100% 62%; } }
+@media (max-width: 992px) { .ev-country-page[data-country="saudi-arabia"] .ev-country-cover { --ev-country-sky-pos: 90% 0; } }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="saudi-arabia"] .ev-country-cover { --ev-country-cover: url("../assets/saudi-arabia-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="togo"] { --ev-country-cover: url("../assets/togo-cover-sky.webp"); }
+@container ev-site (min-width: 1241px) { .ev-country-page[data-country="togo"] .ev-country-cover { --ev-country-sky-pos: 100% 74%; } }
+@media (max-width: 992px) { .ev-country-page[data-country="togo"] .ev-country-cover { --ev-country-sky-pos: 90% 0; } }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="togo"] .ev-country-cover { --ev-country-cover: url("../assets/togo-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="thailand"] { --ev-country-cover: url("../assets/thailand-cover-sky.webp"); }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="thailand"] .ev-country-cover { --ev-country-cover: url("../assets/thailand-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="vietnam"] { --ev-country-cover: url("../assets/vietnam-cover-sky.webp"); }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="vietnam"] .ev-country-cover { --ev-country-cover: url("../assets/vietnam-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
