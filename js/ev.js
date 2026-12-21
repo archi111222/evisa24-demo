@@ -42,11 +42,14 @@
   var pickDlg = $('[data-pick]'), goDlg = $('[data-go]');
   var field = $('[data-pick-field]'), val = $('[data-pick-val]'), picked = null;
   function setText(sel, text) { var el = $(sel, goDlg); if (el && text != null) el.textContent = text; }
+
+  function setNw(sel, text) { var el = $(sel, goDlg); if (!el || text == null) return; el.textContent = '';
+    String(text).split(/([0-9A-Za-zА-Яа-яЁё]+(?:-[0-9A-Za-zА-Яа-яЁё]+)+)/).forEach(function (p, i) { if (!p) return; if (i % 2) { var s = document.createElement('span'); s.className = 'ev-nw'; s.textContent = p; el.appendChild(s); } else el.appendChild(document.createTextNode(p)); }); }
   function openGo(it) {
     if (!goDlg || !it) return;
     var d = it.dataset;
     var use = $('[data-go-flag]', goDlg); if (use) use.setAttribute('href', 'sprite.svg#' + d.flag);
-    setText('[data-go-title]', d.title); setText('[data-go-term]', d.term); setText('[data-go-term-s]', d.termS);
+    setNw('[data-go-title]', d.title); setText('[data-go-term]', d.term); setText('[data-go-term-s]', d.termS);
     setText('[data-go-stay]', d.stay); setText('[data-go-price]', d.price); setText('[data-go-need]', d.need);
     var href = $('[data-go-href]', goDlg); if (href && d.href) href.setAttribute('href', d.href);
     var form = $('[data-cb-form]', goDlg); if (form) form.removeAttribute('data-error');
