@@ -483,6 +483,7 @@
 @container ev-site (max-width: 460px) { .ev-country-page[data-country="indonesia"] .ev-country-cover { --ev-country-cover: url("../assets/indonesia-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="israel"] { --ev-country-cover: url("../assets/israel-cover-sky.webp"); }
 @container ev-site (max-width: 460px) { .ev-country-page[data-country="israel"] .ev-country-cover { --ev-country-cover: url("../assets/israel-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% -8vw; } }
+@container ev-site (max-width: 460px) { .ev-country-page[data-country="india"] .ev-country-cover { --ev-country-cover: url("../assets/india-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="cambodia"] { --ev-country-cover: url("../assets/cambodia-cover-sky.webp"); }
 @container ev-site (max-width: 460px) { .ev-country-page[data-country="cambodia"] .ev-country-cover { --ev-country-cover: url("../assets/cambodia-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% -15vw; } }
 .ev-country-page[data-country="korea"] { --ev-country-cover: url("../assets/korea-cover-sky.webp"); }
