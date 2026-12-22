@@ -10,5 +10,5 @@
   .ev-404__actions .ev-btn { width: 100%; }
 }
 
-.ev-404-page { --ev-page-sky-shade: var(--ev-404-sky-shade); --ev-page-sky-pos: var(--ev-404-sky-pos); --ev-page-sky-size: cover; }
+.ev-404-page { background: var(--ev-color-bg-dark); --ev-page-sky-shade: var(--ev-404-sky-shade); --ev-page-sky-pos: var(--ev-404-sky-pos); --ev-page-sky-size: cover; }
 .ev-404-page .ev-page-cover::before { border-radius: 0; }

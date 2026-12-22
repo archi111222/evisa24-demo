@@ -187,6 +187,7 @@
   --ev-ease: ease;
   --ev-proto-bg: #0F0C1C;
   --ev-z-cover: 35;
+  --ev-z-fab: 36;
   --ev-z-float: 40;
   --ev-cta-bar-flag: 26px;
   --ev-msg-lift: -1px;
@@ -247,6 +248,8 @@
 
   --ev-cb-pad: var(--ev-space-lg) var(--ev-space-2xl);
   --ev-shadow-cb-bar: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+
+  --ev-tap: 44px;
 
   --ev-tab-height: 44px;
   --ev-tab-pad: var(--ev-space-lg);

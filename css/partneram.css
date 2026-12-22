@@ -53,3 +53,5 @@
   .ev-pt-who .ev-checks { grid-column: 1; grid-row: auto; margin-top: var(--ev-space-sm); }
   .ev-pt-who .ev-icard__ico + .ev-icard__t + .ev-icard__p { margin-top: 0; }
 }
+
+@container ev-site (min-width: 993px) and (max-width: 1100px) { .ev-pt-form__grid { grid-template-columns: minmax(0, 1fr); } }

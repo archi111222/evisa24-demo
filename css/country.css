@@ -156,7 +156,7 @@
 .ev-anketa__sum-country { display: block; font-size: var(--ev-text-accent-size); line-height: var(--ev-text-accent-leading); font-weight: var(--ev-font-weight-heavy); text-wrap: balance; }
 .ev-anketa__sum-type { display: block; font-size: var(--ev-text-small-size); line-height: var(--ev-text-accent-leading); color: var(--ev-color-text-secondary); }
 .ev-anketa__sum-tag, .ev-anketa__sum-count, .ev-anketa__sum-m { display: none; }
-.ev-anketa__bars { display: none; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--ev-space-sm); }
+.ev-anketa__bars { display: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--ev-space-sm); }
 .ev-anketa__bar { height: var(--ev-space-2xs); border-radius: var(--ev-radius-pill); background: var(--ev-color-line); }
 .ev-anketa__bar[data-on] { background: var(--ev-color-text); }
 .ev-anketa__sum-rows { display: grid; gap: var(--ev-space-md); padding: var(--ev-space-md-plus) var(--ev-space-lg); border-radius: var(--ev-radius-lg); background: var(--ev-color-bg-muted); }
@@ -205,6 +205,7 @@
 .ev-anketa__note-ico { width: var(--ev-icon-m); height: var(--ev-icon-m); flex: none; fill: currentColor; color: var(--ev-color-link); }
 .ev-anketa__hint { display: flex; align-items: flex-start; gap: var(--ev-space-sm); margin: 0; font-size: var(--ev-text-caption-size); color: var(--ev-color-text-secondary); }
 .ev-anketa__err { margin: var(--ev-space-2xs) 0 0; font-size: var(--ev-text-caption-size); color: var(--ev-color-error); }
+.ev-anketa__body > .ev-anketa__err, .ev-anketa__body > .ev-anketa__hint_field { margin-top: calc(var(--ev-space-group-label) - var(--ev-space-group)); }
 .ev-anketa__field[data-error] .ev-field__box { box-shadow: inset 0 0 0 var(--ev-focus-ring-width) var(--ev-color-error); }
 .ev-anketa__sel { position: relative; }
 .ev-anketa__select { appearance: none; -webkit-appearance: none; padding-right: var(--ev-space-4xl); background: none; cursor: pointer; }
@@ -383,6 +384,7 @@
   .ev-anketa__sum-total { font-size: var(--ev-anketa-bar-total); }
   .ev-anketa__in { padding-inline: var(--ev-layout-gutter); }
   .ev-anketa__chips { gap: var(--ev-space-sm); }
+  .ev-anketa__chip { height: auto; min-height: var(--ev-chip-height); max-width: 100%; padding-block: var(--ev-space-sm); white-space: normal; text-align: start; }
   .ev-anketa__chips_who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ev-anketa__chips_who .ev-anketa__chip:last-child { grid-column: 1 / -1; }
 
@@ -431,7 +433,7 @@
 
 .ev-anketa__date { position: relative; }
 .ev-anketa__date .ev-field__box { padding-right: var(--ev-dp-pad); }
-.ev-anketa__dp { position: absolute; right: var(--ev-space-sm-plus); top: 50%; display: grid; place-items: center; width: var(--ev-btn-height-s); height: var(--ev-btn-height-s); margin: 0; padding: 0; border: 0; border-radius: var(--ev-radius-sm); background: transparent; color: var(--ev-color-text); transform: translateY(-50%); cursor: pointer; transition: background-color var(--ev-duration-fast) var(--ev-ease), color var(--ev-duration-fast) var(--ev-ease); }
+.ev-anketa__dp { position: absolute; right: var(--ev-space-sm-plus); top: calc(var(--ev-field-height-labeled) / 2); display: grid; place-items: center; width: var(--ev-btn-height-s); height: var(--ev-btn-height-s); margin: 0; padding: 0; border: 0; border-radius: var(--ev-radius-sm); background: transparent; color: var(--ev-color-text); transform: translateY(-50%); cursor: pointer; transition: background-color var(--ev-duration-fast) var(--ev-ease), color var(--ev-duration-fast) var(--ev-ease); }
 .ev-anketa__dp-svg { width: var(--ev-icon-m); height: var(--ev-icon-m); fill: none; stroke: currentColor; }
 .ev-anketa__dp-native { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
 .ev-anketa__dp:focus-visible { outline: var(--ev-focus-ring-width) solid var(--ev-color-focus); outline-offset: var(--ev-focus-ring-offset); }
@@ -502,3 +504,5 @@
 @container ev-site (max-width: 460px) { .ev-country-page[data-country="thailand"] .ev-country-cover { --ev-country-cover: url("../assets/thailand-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
 .ev-country-page[data-country="vietnam"] { --ev-country-cover: url("../assets/vietnam-cover-sky.webp"); }
 @container ev-site (max-width: 460px) { .ev-country-page[data-country="vietnam"] .ev-country-cover { --ev-country-cover: url("../assets/vietnam-cover-mobile.webp"); --ev-country-sky-size: 100% auto; --ev-country-sky-pos: 50% 0; } }
+
+@media (max-width: 992px) { .ev-vcard__name { flex-wrap: wrap; } }

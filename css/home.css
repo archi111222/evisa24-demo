@@ -196,3 +196,8 @@
   .ev-home-b2b__tchev { display: inline-block; }
   .ev-home-b2b__strip .ev-strip__t { white-space: nowrap; }
 }
+
+@container ev-site (max-width: 380px) {
+  .ev-home-pick__flag:nth-child(n+3) { display: none; }
+  .ev-home-pick__val { padding-right: calc(2 * var(--ev-home-pick-flag)); }
+}
