@@ -104,13 +104,20 @@
     b.addEventListener('click', function () { var m = b.closest('dialog'); if (m && m !== goDlg) closeDlg(m); if (picked) openGo(picked); else openPick(); });
   });
 
-  function fmt(d, kz) {
-    d = d.replace(kz ? /^8/ : /^[78]/, ''); var out = '';
+  function fmt(d) {
+    var out = '';
     if (d.length) out = '(' + d.slice(0, 3);
-    if (d.length >= 3) out += ') ' + d.slice(3, 6);
-    if (d.length >= 6) out += '-' + d.slice(6, 8);
-    if (d.length >= 8) out += '-' + d.slice(8, 10);
+    if (d.length > 3) out += ') ' + d.slice(3, 6);
+    if (d.length > 6) out += '-' + d.slice(6, 8);
+    if (d.length > 8) out += '-' + d.slice(8, 10);
     return out;
+  }
+
+  function ph7Extra(d, cut, tail) {
+    if (tail && /^89$/.test(d)) return true;
+    if (cut) return false;
+    if (/^[78][34789]\d{9}/.test(d)) return true;
+    return tail && (/^8[3478]$/.test(d) || /^7[389]$/.test(d) || /^74[^7]$/.test(d) || /^77[02349]$/.test(d));
   }
 
   var PH = [["ru","Россия","7","(000) 000-00-00"],["kz","Казахстан","7","(000) 000-00-00"],["au","Австралия","61","000 000 000"],["at","Австрия","43","000 000000"],["az","Азербайджан","994","00 000 00 00"],["ax","Аландские о-ва","358","00 0000000"],["al","Албания","355","00 000 0000"],["dz","Алжир","213","000 00 00 00"],["as","Американское Самоа","1","000 000 0000"],["ai","Ангилья","1","000 000 0000"],["ao","Ангола","244","000 000 000"],["ad","Андорра","376","000 000"],["ag","Антигуа и Барбуда","1","000 000 0000"],["ar","Аргентина","54","0 00 0000 0000"],["am","Армения","374","00 000000"],["aw","Аруба","297","000 0000"],["af","Афганистан","93","00 000 0000"],["bs","Багамы","1","000 000 0000"],["bd","Бангладеш","880","0000 000000"],["bb","Барбадос","1","000 000 0000"],["bh","Бахрейн","973","0000 0000"],["by","Беларусь","375","00 000 00 00"],["bz","Белиз","501","000 0000"],["be","Бельгия","32","000 00 00 00"],["bj","Бенин","229","00 00 00 00 00"],["bm","Бермудские о-ва","1","000 000 0000"],["bg","Болгария","359","00 000 000"],["bo","Боливия","591","00000000"],["bq","Бонэйр, Синт-Эстатиус и Саба","599","000 0000"],["ba","Босния и Герцеговина","387","00 000 000"],["bw","Ботсвана","267","00 000 000"],["br","Бразилия","55","00 00000 0000"],["io","Британская территория в Индийском океане","246","000 0000"],["bn","Бруней","673","000 0000"],["bf","Буркина-Фасо","226","00 00 00 00"],["bi","Бурунди","257","00 00 00 00"],["bt","Бутан","975","00 00 00 00"],["vu","Вануату","678","000 0000"],["va","Ватикан","39","000 000 0000"],["gb","Великобритания","44","0000 000000"],["hu","Венгрия","36","00 000 0000"],["ve","Венесуэла","58","000 0000000"],["vg","Виргинские о-ва (Великобритания)","1","000 000 0000"],["vi","Виргинские о-ва (США)","1","000 000 0000"],["tl","Восточный Тимор","670","0000 0000"],["vn","Вьетнам","84","000 000 000"],["ga","Габон","241","00 00 00 00"],["ht","Гаити","509","00 00 0000"],["gy","Гайана","592","000 0000"],["gm","Гамбия","220","000 0000"],["gh","Гана","233","00 000 0000"],["gp","Гваделупа","590","000 00 00 00"],["gt","Гватемала","502","0000 0000"],["gn","Гвинея","224","000 00 00 00"],["gw","Гвинея-Бисау","245","000 000 000"],["de","Германия","49","0000 0000000"],["gg","Гернси","44","0000 000000"],["gi","Гибралтар","350","00000000"],["hn","Гондурас","504","0000 0000"],["hk","Гонконг (САР)","852","0000 0000"],["gd","Гренада","1","000 000 0000"],["gl","Гренландия","299","00 00 00"],["gr","Греция","30","000 000 0000"],["ge","Грузия","995","000 00 00 00"],["gu","Гуам","1","000 000 0000"],["dk","Дания","45","00 00 00 00"],["je","Джерси","44","0000 000000"],["dj","Джибути","253","00 00 00 00"],["dm","Доминика","1","000 000 0000"],["do","Доминиканская Республика","1","000 000 0000"],["eg","Египет","20","00 00000000"],["zm","Замбия","260","00 0000000"],["eh","Западная Сахара","212","0 00 00 00 00"],["zw","Зимбабве","263","00 000 0000"],["il","Израиль","972","00 000 0000"],["in","Индия","91","00000 00000"],["id","Индонезия","62","000 000 000"],["jo","Иордания","962","0 0000 0000"],["iq","Ирак","964","000 000 0000"],["ir","Иран","98","000 000 0000"],["ie","Ирландия","353","00 000 0000"],["is","Исландия","354","000 0000"],["es","Испания","34","000 00 00 00"],["it","Италия","39","000 000 0000"],["ye","Йемен","967","000 000 000"],["cv","Кабо-Верде","238","000 00 00"],["kh","Камбоджа","855","00 000 000"],["cm","Камерун","237","0 00 00 00 00"],["ca","Канада","1","000 000 0000"],["qa","Катар","974","0000 0000"],["ke","Кения","254","000 000000"],["cy","Кипр","357","00 000000"],["kg","Киргизия","996","000 000 000"],["ki","Кирибати","686","00000000"],["cn","Китай","86","000 0000 0000"],["kp","КНДР","850","000 000 0000"],["cc","Кокосовые о-ва","61","000 000 000"],["co","Колумбия","57","000 0000000"],["km","Коморы","269","000 00 00"],["cg","Конго — Браззавиль","242","00 000 0000"],["cd","Конго — Киншаса","243","000 000 000"],["xk","Косово","383","00 000 000"],["cr","Коста-Рика","506","0000 0000"],["ci","Кот-д’Ивуар","225","00 00 00 0000"],["cu","Куба","53","0 0000000"],["kw","Кувейт","965","000 00000"],["cw","Кюрасао","599","0 000 0000"],["la","Лаос","856","00 00 000 000"],["lv","Латвия","371","00 000 000"],["ls","Лесото","266","0000 0000"],["lr","Либерия","231","00 000 0000"],["lb","Ливан","961","00 000 000"],["ly","Ливия","218","00 0000000"],["lt","Литва","370","000 00000"],["li","Лихтенштейн","423","000 000 000"],["lu","Люксембург","352","000 000 000"],["mu","Маврикий","230","0000 0000"],["mr","Мавритания","222","00 00 00 00"],["mg","Мадагаскар","261","00 00 000 00"],["yt","Майотта","262","000 00 00 00"],["mo","Макао (САР)","853","0000 0000"],["mw","Малави","265","000 00 00 00"],["my","Малайзия","60","00 000 0000"],["ml","Мали","223","00 00 00 00"],["mv","Мальдивы","960","000 0000"],["mt","Мальта","356","0000 0000"],["ma","Марокко","212","0 00 00 00 00"],["mq","Мартиника","596","000 00 00 00"],["mh","Маршалловы о-ва","692","000 0000"],["mx","Мексика","52","000 000 0000"],["mz","Мозамбик","258","00 000 0000"],["md","Молдова","373","000 00 000"],["mc","Монако","377","0 00 00 00 00"],["mn","Монголия","976","0000 0000"],["ms","Монтсеррат","1","000 000 0000"],["mm","Мьянма (Бирма)","95","0 000 0000"],["na","Намибия","264","00 000 0000"],["nr","Науру","674","000 0000"],["np","Непал","977","000 0000000"],["ne","Нигер","227","00 00 00 00"],["ng","Нигерия","234","000 000 0000"],["nl","Нидерланды","31","0 00000000"],["ni","Никарагуа","505","0000 0000"],["nu","Ниуэ","683","000 0000"],["nz","Новая Зеландия","64","00 000 0000"],["nc","Новая Каледония","687","00 00 00"],["no","Норвегия","47","000 00 000"],["im","о-в Мэн","44","0000 000000"],["nf","о-в Норфолк","672","0 00000"],["cx","о-в Рождества","61","000 000 000"],["sh","о-в Св. Елены","290","00000"],["ky","о-ва Кайман","1","000 000 0000"],["ck","о-ва Кука","682","00 000"],["ae","ОАЭ","971","00 000 0000"],["om","Оман","968","0000 0000"],["pk","Пакистан","92","000 0000000"],["pw","Палау","680","000 0000"],["ps","Палестинские территории","970","000 000 000"],["pa","Панама","507","0000 0000"],["pg","Папуа — Новая Гвинея","675","0000 0000"],["py","Парагвай","595","000 000000"],["pe","Перу","51","000 000 000"],["pl","Польша","48","000 000 000"],["pt","Португалия","351","000 000 000"],["pr","Пуэрто-Рико","1","000 000 0000"],["kr","Республика Корея","82","00 0000 0000"],["re","Реюньон","262","000 00 00 00"],["rw","Руанда","250","000 000 000"],["ro","Румыния","40","000 000 000"],["sv","Сальвадор","503","0000 0000"],["ws","Самоа","685","00 00000"],["sm","Сан-Марино","378","00 00 00 00"],["st","Сан-Томе и Принсипи","239","000 0000"],["sa","Саудовская Аравия","966","00 000 0000"],["mk","Северная Македония","389","00 000 000"],["mp","Северные Марианские о-ва","1","000 000 0000"],["sc","Сейшельские о-ва","248","0 000 000"],["bl","Сен-Бартелеми","590","000 00 00 00"],["mf","Сен-Мартен","590","000 00 00 00"],["pm","Сен-Пьер и Микелон","508","00 00 00"],["sn","Сенегал","221","00 000 00 00"],["vc","Сент-Винсент и Гренадины","1","000 000 0000"],["kn","Сент-Китс и Невис","1","000 000 0000"],["lc","Сент-Люсия","1","000 000 0000"],["rs","Сербия","381","00 0000000"],["sg","Сингапур","65","0000 0000"],["sx","Синт-Мартен","1","000 000 0000"],["sy","Сирия","963","000 000 000"],["sk","Словакия","421","000 000 000"],["si","Словения","386","00 000 000"],["us","Соединенные Штаты","1","000 000 0000"],["sb","Соломоновы о-ва","677","00 00000"],["so","Сомали","252","0 0000000"],["sd","Судан","249","00 000 0000"],["sr","Суринам","597","000 0000"],["sl","Сьерра-Леоне","232","00 000000"],["tj","Таджикистан","992","00 000 0000"],["th","Таиланд","66","00 000 0000"],["tw","Тайвань","886","000 000 000"],["tz","Танзания","255","000 000 000"],["tc","Тёркс и Кайкос","1","000 000 0000"],["tg","Того","228","00 00 00 00"],["tk","Токелау","690","0000"],["to","Тонга","676","000 0000"],["tt","Тринидад и Тобаго","1","000 000 0000"],["tv","Тувалу","688","00 0000"],["tn","Тунис","216","00 000 000"],["tm","Туркменистан","993","00 000000"],["tr","Турция","90","000 000 00 00"],["ug","Уганда","256","000 000000"],["uz","Узбекистан","998","00 000 00 00"],["ua","Украина","380","00 000 0000"],["wf","Уоллис и Футуна","681","00 00 00"],["uy","Уругвай","598","00 000 000"],["fo","Фарерские о-ва","298","00 00 00"],["fm","Федеративные Штаты Микронезии","691","000 0000"],["fj","Фиджи","679","000 0000"],["ph","Филиппины","63","000 000 0000"],["fi","Финляндия","358","00 0000000"],["fk","Фолклендские о-ва","500","00000"],["fr","Франция","33","0 00 00 00 00"],["gf","Французская Гвиана","594","000 00 00 00"],["pf","Французская Полинезия","689","00 00 00 00"],["hr","Хорватия","385","00 000 0000"],["cf","Центрально-Африканская Республика","236","00 00 00 00"],["td","Чад","235","00 00 00 00"],["me","Черногория","382","00 000 000"],["cz","Чехия","420","000 000 000"],["cl","Чили","56","0 0000 0000"],["ch","Швейцария","41","00 000 00 00"],["se","Швеция","46","00 000 00 00"],["sj","Шпицберген и Ян-Майен","47","000 00 000"],["lk","Шри-Ланка","94","00 000 0000"],["ec","Эквадор","593","00 000 0000"],["gq","Экваториальная Гвинея","240","000 000 000"],["er","Эритрея","291","0 000 000"],["sz","Эсватини","268","0000 0000"],["ee","Эстония","372","0000 0000"],["et","Эфиопия","251","00 000 0000"],["za","Южно-Африканская Республика","27","00 000 0000"],["ss","Южный Судан","211","000 000 000"],["jm","Ямайка","1","000 000 0000"],["jp","Япония","81","00 0000 0000"]];
@@ -119,7 +126,7 @@
   function phIs7(m) { return !m || m === 'ru' || m === 'kz'; }
   function phFlag(iso) { var c = PH_BY[iso]; return c ? '<span class="ev-phone__fl" aria-hidden="true" style="background-position:' + (c.i % 16) * 100 / 15 + '% ' + Math.floor(c.i / 16) * 100 / 15 + '%"></span>' : ''; }
   function phMask(d, iso) {
-    if (phIs7(iso)) return fmt(d, iso === 'kz');
+    if (phIs7(iso)) return fmt(d);
     var m = PH_BY[iso].mask, out = '', k = 0;
     for (var j = 0; j < m.length && k < d.length; j++) out += m[j] === '0' ? d[k++] : m[j];
     return (out + d.slice(k)).slice(0, 20);
@@ -180,16 +187,33 @@
     });
     document.addEventListener('click', function (e) { if (!box.hidden && !host.contains(e.target)) open(false); });
 
+    var last = '', cut = false;
+    function dig(v) { return v.replace(/\D/g, ''); }
+    el.addEventListener('focus', function () { last = dig(el.value); cut = last.length >= 10; });
     el.addEventListener('input', function (e) {
-      var raw = el.value.trim(), m = el.getAttribute('data-phone-mode') || 'ru', d = raw.replace(/\D/g, '');
-      if (raw.charAt(0) === '+') {
-        var found = false;
-        for (var L = 1; L <= 3 && L < d.length; L++) { var iso = PH_MAIN[d.slice(0, L)]; if (iso) { if (d.slice(0, L) === '7') iso = /^7[67]/.test(d) ? 'kz' : 'ru'; set(iso, true); m = iso; d = d.slice(L); found = true; break; } }
-        if (!found) return;
+      var raw = el.value, m = el.getAttribute('data-phone-mode') || 'ru', d = dig(raw), type = e.inputType || '';
+      var own = document.activeElement === el, pos = own ? el.selectionStart : raw.length, k = dig(raw.slice(0, pos)).length;
+      if (d === last && /^deleteContent(Back|For)ward$/.test(type)) {
+        var at = type === 'deleteContentBackward' ? k - 1 : k;
+        if (at >= 0 && at < d.length) { d = d.slice(0, at) + d.slice(at + 1); k = at; }
       }
-      if (phIs7(m)) d = d.replace(/^[78](?=\d{10})/, '');
-      if (m === 'ru' && /^7[07]\d{8}$/.test(d)) { set('kz', true); m = 'kz'; }
-      el.value = phMask(d.slice(0, phIs7(m) ? 10 : 15), m);
+      var many = d.length - last.length > 1, tail = k === d.length && d.length > last.length;
+      if (d.length < 2 && last.length > 2 || many) cut = false;
+      function drop(n) { d = d.slice(n); k = Math.max(0, k - n); cut = true; }
+      if (raw.trim().charAt(0) === '+') {
+        var found = false;
+        for (var L = 1; L <= 3 && L < d.length; L++) { var iso = PH_MAIN[d.slice(0, L)]; if (iso) { if (!phIs7(iso) || !phIs7(m)) { set(iso, true); m = iso; } drop(L); found = true; break; } }
+        if (!found) { last = d; return; }
+      }
+      if (phIs7(m)) {
+        if (ph7Extra(d, cut, tail)) drop(1);
+        if (many && d.length >= 10) cut = true;
+        var to = cut || d.length > 1 && d !== '74' ? (/^7/.test(d) ? 'kz' : /^[3489]/.test(d) ? 'ru' : m) : m;
+        if (to !== m) { set(to, true); m = to; }
+      }
+      d = d.slice(0, phIs7(m) ? 10 : 15); last = d;
+      var v = phMask(d, m); el.value = v;
+      if (own && k < d.length) { var i = 0; for (var n = 0; n < k; i++) if (/\d/.test(v[i])) n++; el.setSelectionRange(i, i); }
     });
     set('ru', true); el._phoneSet = set;
   });
@@ -489,7 +513,7 @@
 
   var A = $('[data-anketa]');
   if (A) (function () {
-    var steps = $$('[data-step]', A), cur = 1, back6 = false;
+    var steps = $$('[data-step]', A), cur = 1, back6 = false, DOC = A.getAttribute('data-doc') || 'Виза';
     var money = function (n) { return n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'; };
     function visible(el) { for (var e = el; e && e !== A && !e.hasAttribute('data-step'); e = e.parentElement) if (e.hidden) return false; return true; }
     function val(name) { var b = $('[data-yn="' + name + '"] [aria-pressed="true"]', A); return b ? b.getAttribute('data-val') : ''; }
@@ -520,7 +544,7 @@
       var line = $('[data-vf-line]', A); if (line && v) { line.textContent = v.getAttribute('data-line').replace(/&nbsp;/g, ' '); line.hidden = !v.getAttribute('data-line'); }
       var ex = $('[data-vf-extra]', A), ext = v ? v.getAttribute('data-extra') : '';
       if (ex) { ex.hidden = !ext; $('[data-vf-extra-text]', A).textContent = ext.replace(/&nbsp;/g, ' '); }
-      var lab = $('[data-visa-label]', A); if (lab) lab.textContent = purpose === 'tourist' ? 'Срок визы' : 'Виза';
+      var lab = $('[data-visa-label]', A); if (lab) lab.textContent = purpose === 'tourist' ? 'Срок визы' : DOC;
       $$('.ev-opt', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
       $$('.ev-vcard', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
       $$('[data-for-visa]', A).forEach(function (m) { m.hidden = !v || m.getAttribute('data-for-visa').split(',').indexOf(v.value) < 0; });
@@ -552,17 +576,35 @@
       email: function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()); },
       phone: function (v, el) { var d = v.replace(/\D/g, ''); return el.hasAttribute('data-phone-mode') ? phoneFull(el) : d.length >= 8 && d.length <= 15; },
       date: function (v) { return !!parseDate(v.trim()); },
+      'date-opt': function (v) { return !v.trim() || !!parseDate(v.trim()); },
       latin: function (v) { return /^[A-Za-z][A-Za-z\s'-]+$/.test(v.trim()); },
       consent: function (v, el) { return el.checked; }
     };
-    function okField(el) { var r = RULES[el.getAttribute('data-req')]; return !r || r(el.value || '', el); }
+
+    function rules(name) { try { return JSON.parse(A.getAttribute(name) || 'null'); } catch (e) { return null; } }
+    var blocked = rules('data-passport-blocked') || [], passRule = rules('data-passport-rule');
+    function today0() { var t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+    function why(el) {
+      var v = el.value || '', d;
+      if (el.id === 'pp-other') {
+        var words = v.toLowerCase().split(/[\s,.()«»"-]+/), hit = blocked.filter(function (b) { return b.words.some(function (w) { return words.some(function (x) { return w.length > 3 ? x.indexOf(w) === 0 : x === w; }); }); })[0];
+        return hit ? hit.text : '';
+      }
+      if ((el.id === 'arrival' || el.id === 'depart') && (d = parseDate(v.trim()))) {
+        var a = el.id === 'depart' && parseDate(($('#arrival', A) || {}).value);
+        if (a && d < a) return 'Вылет раньше въезда\u00a0— проверьте даты';
+        if (d < today0()) return 'Эта дата уже прошла\u00a0— проверьте день и\u00a0год';
+      }
+      return '';
+    }
+    function okField(el) { var r = RULES[el.getAttribute('data-req')]; return !r || r(el.value || '', el) && !why(el); }
     function mark(el, bad) {
       var fld = el.closest('.ev-field'), box = fld || el.closest('.ev-check') || el.parentNode, msg = fld ? $('[data-anketa-err]', fld) : box.nextElementSibling;
       if (!msg || !msg.hasAttribute('data-anketa-err')) {
         if (!bad) return;
         msg = document.createElement('p'); msg.className = 'ev-anketa__err'; msg.setAttribute('data-anketa-err', ''); if (fld) fld.appendChild(msg); else box.after(msg);
       }
-      var text = el.getAttribute('data-msg');
+      var text = why(el) || el.getAttribute('data-msg');
       if (el.hasAttribute('data-phone-mode')) text = phoneMsg(el);
       msg.textContent = text; msg.hidden = !bad; box.toggleAttribute('data-error', bad);
     }
@@ -595,7 +637,11 @@
     window.addEventListener('resize', function () { requestAnimationFrame(fitNext); });
     $$('[data-req]', A).forEach(function (el) {
       var ev = el.type === 'checkbox' ? 'change' : 'input';
-      el.addEventListener(ev, function () { if (okField(el)) mark(el, false); ready(); });
+      el.addEventListener(ev, function () {
+        if (okField(el)) mark(el, false); else if (el.id === 'pp-other' && why(el)) mark(el, true);
+        var dep = el.id === 'arrival' && $('#depart', A); if (dep && dep.value && parseDate(el.value)) mark(dep, !okField(dep));
+        ready();
+      });
       el.addEventListener('blur', function () { if (el.value && el.type !== 'checkbox') mark(el, !okField(el)); });
     });
 
@@ -609,11 +655,21 @@
     function workDays(from, to) { var n = 0, d = new Date(from); while (d < to) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n++; } return n; }
     function checkArrival() {
       var a = parseDate(($('#arrival', A) || {}).value), late = $('#arr-late', A), none = $('#arr-none', A); if (!late) return;
-      if (!a) { late.hidden = none.hidden = true; return; }
+      if (!a || a < today0()) { late.hidden = none.hidden = true; return; }
       var wd = workDays(new Date(), a);
       none.hidden = wd >= 2; late.hidden = !(wd < 5 && wd >= 2 && !urgent());
     }
-    var arr = $('#arrival', A); if (arr) arr.addEventListener('input', checkArrival);
+
+    function checkPassport() {
+      var box = $('#pass-short', A), exp = parseDate(($('#pexp', A) || {}).value); if (!box || !passRule) return;
+      if (!exp) { box.hidden = true; return; }
+      var from = passRule.from, need = from !== 'apply' && parseDate(($('#arrival', A) || {}).value) || today0(), v = visa();
+      if (from === 'visa_end') need.setDate(need.getDate() + Number(v && v.getAttribute('data-days') || 0));
+      var day = need.getDate(); need.setMonth(need.getMonth() + passRule.months); if (need.getDate() !== day) need.setDate(0);
+      box.hidden = exp >= need;
+    }
+    var arr = $('#arrival', A), pexp = $('#pexp', A); if (arr) arr.addEventListener('input', checkArrival);
+    if (pexp) pexp.addEventListener('input', checkPassport);
     $$('[data-urgent-pick]', A).forEach(function (b) { b.addEventListener('click', function () { var u = $('input[name="tariff"][data-add]', A); if (u) { u.checked = true; summary(); checkArrival(); } }); });
 
     $$('[data-upload]', A).forEach(function (up) {
@@ -665,7 +721,7 @@
       if (ex && !ex.hidden) { var et = $('[data-up-title]', ex); docs.push([et ? et.firstChild.textContent.trim() : 'Документ', up('extra', 'Загружено', 'Пришлю позже')]); }
       if (val('prev') === 'yes' && $('#drop-prev', A)) docs.push(['Прошлая виза', $('#drop-prev', A).hasAttribute('data-done') ? 'Фото загружено' : 'Без фото']);
       var v = visa(), groups = [
-        ['Виза', 'visa', [R('Паспорт', val('passport') === 'other' ? 'Другой страны: ' + (f('pp-other') || '—') : 'России', hasYn('passport')), R('Виза', v ? v.getAttribute('data-name').replace(/&nbsp;/g, ' ') : ''),
+        [DOC, 'visa', [R('Паспорт', val('passport') === 'other' ? 'Другой страны: ' + (f('pp-other') || '—') : 'России', hasYn('passport')), R(DOC, v ? v.getAttribute('data-name').replace(/&nbsp;/g, ' ') : ''),
                      R('Оформление', tname() + ', ' + termNow(), !!tariff()), R('Итого', $('[data-total]', A).textContent + ', всё включено')]],
         ['Контакты', 'contacts', [R('Имя', f('cname'), has('cname')), R('Кто оформляет', who, hasYn('who')), R('Телефон', f('phone') ? phoneOut() : '', has('phone')), R('Email', f('email'), has('email')), R('Переписка', val('channel') || 'WhatsApp', hasYn('channel'))]],
         ['Поездка', 'trip', [R('Въезд', date('arrival'), has('arrival'))].concat(f('depart') ? [['Вылет', f('depart')]] : []).concat([R(lbl('port', 'Аэропорт прилёта'), f('port'), has('port')), R('Города', f('cities'), has('cities')),
@@ -716,7 +772,7 @@
         if (back6) nl.textContent = 'Вернуться к проверке'; else nl.innerHTML = nl._was;
       }
       if (!quiet) window.scrollTo({ top: n > 1 ? 0 : A.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
-      ready(); fitNext();
+      ready(); fitNext(); checkPassport();
     }
     $$('[data-next]', A).forEach(function (b) {
       b.addEventListener('click', function () {

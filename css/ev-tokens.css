@@ -249,6 +249,7 @@
   --ev-cb-pad: var(--ev-space-lg) var(--ev-space-2xl);
   --ev-shadow-cb-bar: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
 
+  --ev-foot-row: 40px;
   --ev-tap: 44px;
 
   --ev-tab-height: 44px;
