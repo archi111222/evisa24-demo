@@ -546,6 +546,8 @@
   .ev-menu__list_cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ev-space-2xl); }
   .ev-footer__dest { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ev-fab { display: none; }
+  .ev-fab[data-called] { z-index: calc(var(--ev-z-float) + 1); display: grid; bottom: var(--ev-cookie-lift); }
+  .ev-fab[data-called] .ev-fab__btn { display: none; }
 }
 @media (max-width: 767px) {
   .ev-header__cta { display: none; }

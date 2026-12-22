@@ -394,10 +394,15 @@
   });
 
   $$('[data-fab]').forEach(function (fab) {
-    var btn = $('[data-fab-btn]', fab), panel = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.addEventListener('click', function (e) { e.stopPropagation(); var open = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; });
-    document.addEventListener('click', function (e) { if (!fab.contains(e.target)) { btn.setAttribute('aria-expanded', 'false'); panel.hidden = true; } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { btn.setAttribute('aria-expanded', 'false'); panel.hidden = true; } });
+    var btn = $('[data-fab-btn]', fab), panel = document.getElementById(btn.getAttribute('aria-controls')), from = null;
+
+    function set(open, by) { from = open ? by : null; btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; fab.toggleAttribute('data-called', !!(open && by)); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(panel.hidden); });
+    document.addEventListener('click', function (e) {
+      var call = e.target.closest('[data-fab-open]');
+      if (call) { set(true, call); var a = $('a', panel); if (a) a.focus({ preventScroll: true }); } else if (!panel.hidden && !fab.contains(e.target)) set(false);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || panel.hidden) return; var back = from; set(false); if (back) back.focus({ preventScroll: true }); });
   });
 
   var tabletDown = window.matchMedia('(max-width: 992px)');
@@ -534,7 +539,9 @@
       var purpose = val('purpose'), pname = { tourist: 'Туристическая', business: 'Бизнес-виза', medical: 'Медицинская виза' }[purpose] || '';
       var card = v ? v.getAttribute('data-card').replace(/&nbsp;/g, ' ') : '';
       $$('[data-total]', A).forEach(function (e) { e.textContent = total; e.toggleAttribute('data-none', !price); });
+      $$('[data-incl]', A).forEach(function (e) { e.hidden = !price; });
       $$('[data-term-current]', A).forEach(function (e) { e.textContent = termNow(); });
+      $$('[data-stay-other]', A).forEach(function (e) { if (e._ru == null) e._ru = e.textContent; e.textContent = val('passport') === 'other' ? e.getAttribute('data-stay-other') : e._ru; });
 
       var vname = purpose === 'tourist' && pname && $('[data-yn="purpose"]', A) ? pname + ', ' + card : card;
       vname = vname.replace(/(\d) (?=[а-яё])/g, '$1\u00a0');
@@ -548,6 +555,7 @@
       $$('.ev-opt', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
       $$('.ev-vcard', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
       $$('[data-for-visa]', A).forEach(function (m) { m.hidden = !v || m.getAttribute('data-for-visa').split(',').indexOf(v.value) < 0; });
+      $$('.ev-anketa__more input, .ev-anketa__more select, .ev-anketa__more textarea', A).forEach(function (e) { e.disabled = !!e.closest('.ev-anketa__more[hidden]'); });
 
       var dx = $('#drop-extra', A); if (dx) { dx.hidden = !ext; var t = $('[data-up-title]', dx); if (t) t.textContent = purpose === 'business' ? 'Визитная карточка' : 'Письмо клиники'; var r = $('[data-up-reqs]', dx); if (r) r.textContent = ext.replace(/&nbsp;/g, ' '); }
       var dp = $('#drop-prev', A); if (dp) dp.hidden = val('prev') !== 'yes';
@@ -577,7 +585,8 @@
       phone: function (v, el) { var d = v.replace(/\D/g, ''); return el.hasAttribute('data-phone-mode') ? phoneFull(el) : d.length >= 8 && d.length <= 15; },
       date: function (v) { return !!parseDate(v.trim()); },
       'date-opt': function (v) { return !v.trim() || !!parseDate(v.trim()); },
-      latin: function (v) { return /^[A-Za-z][A-Za-z\s'-]+$/.test(v.trim()); },
+      latin: function (v) { return /^[A-Za-z][A-Za-z\s'’ʼ-]*$/.test(v.trim()); },
+      latin_num: function (v) { return /^[A-Za-z0-9][A-Za-z0-9\s.-]+$/.test(v.trim()); },
       consent: function (v, el) { return el.checked; }
     };
 
@@ -595,6 +604,11 @@
         if (a && d < a) return 'Вылет раньше въезда\u00a0— проверьте даты';
         if (d < today0()) return 'Эта дата уже прошла\u00a0— проверьте день и\u00a0год';
       }
+      if ((el.id === 'birth' || el.id === 'pissue' || el.id === 'p2issue') && (d = parseDate(v.trim()))) {
+        if (d > today0()) return 'Эта дата ещё не\u00a0наступила\u00a0— проверьте день и\u00a0год';
+        var born = el.id !== 'birth' && parseDate(($('#birth', A) || {}).value);
+        if (born && d <= born) return 'Паспорт выдан раньше даты рождения\u00a0— проверьте даты';
+      }
       return '';
     }
     function okField(el) { var r = RULES[el.getAttribute('data-req')]; return !r || r(el.value || '', el) && !why(el); }
@@ -606,7 +620,14 @@
       }
       var text = why(el) || el.getAttribute('data-msg');
       if (el.hasAttribute('data-phone-mode')) text = phoneMsg(el);
-      msg.textContent = text; msg.hidden = !bad; box.toggleAttribute('data-error', bad);
+      if (msg._t !== text) { msg._t = text; say(msg, text); }
+      msg.hidden = !bad; box.toggleAttribute('data-error', bad);
+    }
+
+    function say(msg, text) {
+      var w = 'Напишите нам', i = (text || '').indexOf(w); msg.textContent = i < 0 ? text : text.slice(0, i); if (i < 0) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ev-anketa__link'; b.setAttribute('data-fab-open', ''); b.textContent = w;
+      msg.appendChild(b); msg.appendChild(document.createTextNode(text.slice(i + w.length)));
     }
     function fieldsOf(step) { return $$('[data-req]', step).filter(visible); }
     function stepOk(step, show) {
@@ -639,7 +660,7 @@
       var ev = el.type === 'checkbox' ? 'change' : 'input';
       el.addEventListener(ev, function () {
         if (okField(el)) mark(el, false); else if (el.id === 'pp-other' && why(el)) mark(el, true);
-        var dep = el.id === 'arrival' && $('#depart', A); if (dep && dep.value && parseDate(el.value)) mark(dep, !okField(dep));
+        var dep = { arrival: '#depart', birth: '#pissue' }[el.id]; dep = dep && $(dep, A); if (dep && dep.value && parseDate(el.value)) mark(dep, !okField(dep));
         ready();
       });
       el.addEventListener('blur', function () { if (el.value && el.type !== 'checkbox') mark(el, !okField(el)); });
@@ -653,11 +674,13 @@
     });
     function parseDate(v) { var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v || ''); if (!m) return null; var d = new Date(+m[3], m[2] - 1, +m[1]); return d.getDate() === +m[1] && d.getMonth() === m[2] - 1 && +m[3] > 1900 ? d : null; }
     function workDays(from, to) { var n = 0, d = new Date(from); while (d < to) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n++; } return n; }
+
+    var termDays = rules('data-term-days') || { max: 5, work: true };
     function checkArrival() {
       var a = parseDate(($('#arrival', A) || {}).value), late = $('#arr-late', A), none = $('#arr-none', A); if (!late) return;
       if (!a || a < today0()) { late.hidden = none.hidden = true; return; }
-      var wd = workDays(new Date(), a);
-      none.hidden = wd >= 2; late.hidden = !(wd < 5 && wd >= 2 && !urgent());
+      var wd = workDays(today0(), a), left = termDays.work ? wd : Math.round((a - today0()) / 864e5);
+      none.hidden = wd >= 2; late.hidden = !(left <= termDays.max && wd >= 2 && !urgent());
     }
 
     function checkPassport() {
@@ -693,10 +716,13 @@
         var badge = $('[data-up-badge]', up), cap = $('[data-up-cap]', up), pick = $('[data-up-pick]', up);
         if (badge) badge.textContent = '✓ Ваш файл'; if (cap) cap.hidden = true; if (pick && img) pick.hidden = true;
         stepOk($('[data-step-id="docs"]', A), false) || ['pass-msg', 'files-msg'].forEach(function (id) { var m = document.getElementById(id); if (m) m.hidden = true; });
-        ready();
+        sync(); ready();
       }
-      up._show = showFile;
-      var later = $('[data-up-later]', up); if (later) later.addEventListener('change', ready);
+
+      var later = $('[data-up-later]', up), mail = $('[data-up-mail]', up);
+      function sync() { if (mail) mail.hidden = !later.checked || up.hasAttribute('data-done'); }
+      up._show = showFile; up._sync = sync;
+      if (later) later.addEventListener('change', function () { sync(); ready(); });
     });
 
     function nowrap(t) { var s = document.createElement('span'); s.className = 'ev-nw'; s.textContent = t; return s; }
@@ -722,7 +748,7 @@
       if (val('prev') === 'yes' && $('#drop-prev', A)) docs.push(['Прошлая виза', $('#drop-prev', A).hasAttribute('data-done') ? 'Фото загружено' : 'Без фото']);
       var v = visa(), groups = [
         [DOC, 'visa', [R('Паспорт', val('passport') === 'other' ? 'Другой страны: ' + (f('pp-other') || '—') : 'России', hasYn('passport')), R(DOC, v ? v.getAttribute('data-name').replace(/&nbsp;/g, ' ') : ''),
-                     R('Оформление', tname() + ', ' + termNow(), !!tariff()), R('Итого', $('[data-total]', A).textContent + ', всё включено')]],
+                     R('Оформление', tname() + ', ' + termNow(), !!tariff()), R('Итого', $('[data-total]', A).textContent + (v && v.getAttribute('data-price') ? ', всё включено' : ''))]],
         ['Контакты', 'contacts', [R('Имя', f('cname'), has('cname')), R('Кто оформляет', who, hasYn('who')), R('Телефон', f('phone') ? phoneOut() : '', has('phone')), R('Email', f('email'), has('email')), R('Переписка', val('channel') || 'WhatsApp', hasYn('channel'))]],
         ['Поездка', 'trip', [R('Въезд', date('arrival'), has('arrival'))].concat(f('depart') ? [['Вылет', f('depart')]] : []).concat([R(lbl('port', 'Аэропорт прилёта'), f('port'), has('port')), R('Города', f('cities'), has('cities')),
                      R('Где остановитесь', val('hotel') === 'no' ? 'Пока не знаю — подскажет менеджер' : f('stay'), hasYn('hotel')), R(rl('ref', 'Контакт в стране'), val('ref') === 'yes' ? f('ref-name') + ', ' + f('ref-phone') : 'Уточнит менеджер', hasYn('ref'))])],
@@ -742,7 +768,7 @@
           if (!id || covered[id] || (inp && inp.type === 'checkbox')) return;
           var label = el.hasAttribute('data-yn') ? ($('.ev-anketa__label', el) || {}).textContent : ($('.ev-field__label', el) || {}).textContent;
           var value = el.hasAttribute('data-yn') ? txt(id) : inp.value.trim();
-          if (label) g[2].push([label.trim(), value]); covered[id] = true;
+          if (label) g[2].push([label.trim().replace(/, если\s.*$/, ''), value]); covered[id] = true;
         });
       });
       var box = $('[data-review]', A); box.innerHTML = '';
@@ -782,6 +808,19 @@
       });
     });
     $$('[data-back]', A).forEach(function (b) { b.addEventListener('click', function () { back6 = false; if (cur > 1) go(cur - 1); }); });
+
+    function toSend(num) {
+      var list = function (el) { try { return JSON.parse(el && el.getAttribute('data-docs-later') || '[]'); } catch (e) { return []; } };
+      var miss = [['passport', 'паспорт'], ['photo', 'фото']].filter(function (x) { var u = $('#drop-' + x[0], A); return u && !u.hasAttribute('data-done'); }).map(function (x) { return x[1]; });
+      var ex = $('#drop-extra', A), docs = list(A).concat(ex && ex.hasAttribute('data-done') ? [] : list(visa()));
+      $('[data-send-box]', A).hidden = !miss.length && !docs.length;
+      $('[data-send-mail]', A).hidden = !miss.length; $('[data-send-what]', A).textContent = miss.join(' и\u00a0');
+      var link = $('[data-send-link]', A); link.href = link.href.split('?')[0] + '?subject=' + encodeURIComponent('Заявка ' + num);
+      $('[data-send-docs]', A).hidden = !docs.length; var ul = $('[data-send-list]', A); ul.innerHTML = '';
+      docs.forEach(function (t) { var li = document.createElement('li'); li.className = 'ev-anketa__send-li'; li.textContent = t; ul.appendChild(li); });
+      $('[data-next-check]', A).textContent = (miss.indexOf('паспорт') < 0 ? 'Сверит данные с\u00a0фото паспорта и\u00a0напишет' : 'Напишет') + ', если что-то нужно поправить.';
+      $('[data-next-urgent]', A).hidden = !urgent();
+    }
     var agree = $('[data-agree]', A), send = $('[data-send]', A);
     if (agree) agree.addEventListener('change', function () { send.disabled = !agree.checked; });
     if (send) send.addEventListener('click', function () {
@@ -793,7 +832,9 @@
         if (k) stay.appendChild(nowrap(phoneOut()));
         part.split('что-то').forEach(function (t, m) { if (m) stay.appendChild(nowrap('что-то')); stay.appendChild(document.createTextNode(t)); });
       });
-      $('[data-next-pay]', A).textContent = 'В ' + ch + '. Сумма — ' + $('[data-total]', A).textContent + ', как на первом шаге.'; $('[data-next-visa]', A).textContent = 'На ' + em + '.';
+      var v = visa(), priced = v && v.getAttribute('data-price');
+      $('[data-next-pay]', A).textContent = priced ? 'В ' + ch + '. Сумма — ' + $('[data-total]', A).textContent + ', как на первом шаге.' : 'Менеджер назовёт цену и\u00a0пришлёт ссылку на\u00a0оплату в\u00a0' + ch + '.';
+      toSend(num); $('[data-next-visa]', A).textContent = 'На ' + em + '.';
       back6 = false; go(total + 1);
     });
     var more = $('[data-one-more]', A); if (more) more.addEventListener('click', function () {
@@ -802,7 +843,7 @@
         u.removeAttribute('data-done'); var x;
         if ((x = $('[data-up-done]', u))) x.hidden = true; if ((x = $('[data-up-img]', u))) x.hidden = true; if ((x = $('[data-up-file]', u))) x.hidden = true;
         if ((x = $('.ev-upload__sample', u))) x.hidden = false; if ((x = $('[data-up-replace]', u))) x.hidden = true; if ((x = $('[data-up-cap]', u))) x.hidden = false;
-        if ((x = $('[data-up-pick]', u))) x.hidden = false; if ((x = $('[data-up-badge]', u))) x.textContent = 'Образец'; if ((x = $('[data-up-input]', u))) x.value = '';
+        if ((x = $('[data-up-pick]', u))) x.hidden = false; if ((x = $('[data-up-badge]', u))) x.textContent = 'Образец'; if ((x = $('[data-up-input]', u))) x.value = ''; if (u._sync) u._sync();
       });
       if (agree) { agree.checked = false; send.disabled = true; } go(1);
     });
@@ -811,11 +852,11 @@
     $$('[data-proto-fill]').forEach(function (b) {
       b.addEventListener('click', function () {
         var demo = {}; try { demo = JSON.parse(A.getAttribute('data-demo') || '{}'); } catch (e) {}
-        var p2 = function (n) { return (n < 10 ? '0' : '') + n; }, arr = new Date(); arr.setDate(arr.getDate() + (Number(demo.arrival_days) || 21)); delete demo.arrival_days;
+        var p2 = function (n) { return (n < 10 ? '0' : '') + n; }, arr = new Date(); arr.setDate(arr.getDate() + (Number(demo.arrival_days) || 30)); delete demo.arrival_days;
         var kz = val('passport') === 'other';
         var vals = { arrival: p2(arr.getDate()) + '.' + p2(arr.getMonth() + 1) + '.' + arr.getFullYear(), phone: '(900) 000-00-00', email: 'anna@mail.ru', cname: 'Анна',
           inner: kz ? '900101300123' : '4510 123456', addr: 'Москва, ул. Лесная, д. 5, кв. 12', jobtitle: 'Бухгалтер', company: 'ООО «Ромашка», Москва',
-          religion: 'Христианство', surname: 'IVANOVA', given: 'ANNA', birth: '12.04.1990', pnum: '75 1234567', pplace: 'MOSCOW', pissue: '15.03.2022', pexp: '15.03.2032',
+          religion: 'Христианство', surname: 'IVANOVA', given: 'ANNA', birth: '12.04.1990', pnum: '75 1234567', pplace: 'MVD 77001', pissue: '15.03.2022', pexp: '15.03.2032',
           father: 'Иванов Сергей', 'father-birth': 'Тула, Россия', mother: 'Иванова Ольга', 'mother-birth': 'Тула, Россия',
           port: 'Гоа', cities: 'Гоа, Дели', stay: 'Hotel Imperial, New Delhi', countries: 'Турция, ОАЭ, Таиланд' };
         for (var dk in demo) if (Object.prototype.hasOwnProperty.call(demo, dk)) vals[dk] = demo[dk];
