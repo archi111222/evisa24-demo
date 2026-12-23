@@ -235,7 +235,8 @@
   --ev-burger-size: 42px;
 
   --ev-menu-link-size: 17px;
-  --ev-menu-pad: 14px var(--ev-space-lg) var(--ev-space-xl);
+  --ev-menu-pad-top: 14px;
+  --ev-menu-pad: var(--ev-menu-pad-top) var(--ev-space-lg) var(--ev-space-xl);
 
   --ev-footer-pad: var(--ev-space-7xl);
   --ev-footer-phone-size: 32px;
@@ -249,7 +250,7 @@
   --ev-cb-pad: var(--ev-space-lg) var(--ev-space-2xl);
   --ev-shadow-cb-bar: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
 
-  --ev-foot-row: 40px;
+  --ev-foot-row: 36px;
   --ev-tap: 44px;
 
   --ev-tab-height: 44px;
@@ -693,7 +694,7 @@
     --ev-about-rule: var(--ev-space-2xl);
     --ev-arts-bottom: var(--ev-space-6xl);
     --ev-final-photo-h: 248px;
-    --ev-foot-word-gap: var(--ev-space-6xl);
+    --ev-foot-word-gap: 0px;
     --ev-foot-sky: 380px;
     --ev-home-pick-flags-w: 76px;
     --ev-country-sky-shade: linear-gradient(to bottom, rgba(30, 26, 51, 0.5) 0%, rgba(30, 26, 51, 0.3) 12%, rgba(30, 26, 51, 0.72) 30%, #1E1A33 46%);
@@ -944,7 +945,6 @@
   --ev-garantii-no-ink: #8F8BA3;
   --ev-garantii-yn-ico: 24px;
   --ev-garantii-yn-leading: 1.45;
-  --ev-garantii-tr: 86%;
   --ev-tbl-td-pad: 18px;
 }
 @media (max-width: 992px) {
@@ -991,18 +991,21 @@
   --ev-onas-story-pad: 44px 44px 46px;
   --ev-onas-story-p: 16px;
   --ev-onas-story-leading: 1.6;
-  --ev-onas-map-pad-r: 44px;
   --ev-onas-pin-dot: 20px;
   --ev-onas-facts-top: var(--ev-space-4xl);
   --ev-onas-map-min: 320px;
+  --ev-onas-map-w: max(100cqw, 100cqh * 640 / 440);
+  --ev-onas-map-dots: 0.8;
+  --ev-onas-map-line: 5;
+  --ev-onas-map-dash: 0.1 11;
   --ev-onas-pin-font: 16px;
   --ev-onas-pin-gap: var(--ev-space-md);
 }
 @media (max-width: 992px) {
-  :root { --ev-onas-fact-n: 30px; --ev-onas-story-pad: var(--ev-space-3xl) var(--ev-space-2xl) 30px; }
+  :root { --ev-onas-fact-n: 30px; --ev-onas-map-min: 420px; --ev-onas-story-pad: var(--ev-space-3xl) var(--ev-space-2xl) 30px; }
 }
 @media (max-width: 767px) {
-  :root { --ev-onas-fact-pad: var(--ev-space-md-plus) var(--ev-space-lg) var(--ev-space-lg); --ev-onas-fact-radius: var(--ev-radius-lg); --ev-onas-fact-n: 26px; --ev-onas-story-pad: var(--ev-space-2xl) var(--ev-space-xl) 26px; --ev-onas-story-p: 15px; --ev-onas-pin-dot: 16px; --ev-onas-pin-font: 13.5px; --ev-onas-pin-gap: var(--ev-space-sm-plus); --ev-onas-facts-top: var(--ev-space-lg); }
+  :root { --ev-onas-fact-pad: var(--ev-space-md-plus) var(--ev-space-lg) var(--ev-space-lg); --ev-onas-fact-radius: var(--ev-radius-lg); --ev-onas-fact-n: 26px; --ev-onas-story-pad: var(--ev-space-2xl) var(--ev-space-xl) 26px; --ev-onas-story-p: 15px; --ev-onas-map-min: 320px; --ev-onas-pin-dot: 16px; --ev-onas-pin-font: 13.5px; --ev-onas-pin-gap: var(--ev-space-sm-plus); --ev-onas-facts-top: var(--ev-space-lg); }
 }
 
 :root {

@@ -4,16 +4,33 @@
   function calmNow() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  var lockY = null;
   function lockPage() {
-    var root = document.documentElement, on = !!$('dialog[open]'), bar = window.innerWidth > root.clientWidth;
-    if (on && root.style.overflow === 'hidden') return;
-    root.style.scrollbarGutter = on && bar ? 'stable' : ''; root.style.overflow = on ? 'hidden' : '';
+    var root = document.documentElement, st = document.body.style, on = !!$('dialog[open]');
+    if (on === (lockY !== null)) return;
+    if (on) {
+      var bar = window.innerWidth > root.clientWidth; lockY = window.scrollY;
+      root.style.scrollbarGutter = bar ? 'stable' : ''; root.style.overflow = 'hidden';
+      st.position = 'fixed'; st.top = -lockY + 'px'; st.left = '0'; st.width = '100%';
+      window.scrollTo(0, 0);
+    } else {
+      var y = lockY; lockY = null;
+      st.position = st.top = st.left = st.width = ''; root.style.scrollbarGutter = root.style.overflow = '';
+      root.style.scrollBehavior = 'auto'; window.scrollTo(0, y); root.style.scrollBehavior = '';
+    }
   }
+
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () {
+    var v = window.visualViewport, d = $$('dialog[open]').pop(); if (!d) return;
+    var kb = v.scale > 1.01 ? 0 : Math.max(0, Math.round(document.documentElement.clientHeight - v.height));
+    d.style.setProperty('--ev-dlg-kb', (kb > 100 ? kb : 0) + 'px');
+    var a = document.activeElement; if (kb > 100 && d.contains(a) && a.matches('input, select, textarea') && a.getBoundingClientRect().bottom > v.offsetTop + v.height) a.scrollIntoView({ block: 'center' });
+  });
   function openDlg(d) { if (!d) return; if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); lockPage(); }
-  function closeDlg(d) { if (!d) return; if (d.close) d.close(); else d.removeAttribute('open'); }
+  function closeDlg(d) { if (!d) return; if (d.close) d.close(); else d.removeAttribute('open'); lockPage(); }
   $$('[data-dialog-open]').forEach(function (b) { b.addEventListener('click', function () { openDlg(document.getElementById(b.getAttribute('data-dialog-open'))); }); });
   $$('[data-dialog-close]').forEach(function (b) { b.addEventListener('click', function () { closeDlg(b.closest('dialog')); }); });
-  $$('dialog').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); }); d.addEventListener('close', lockPage); });
+  $$('dialog').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); }); d.addEventListener('close', function () { d.style.removeProperty('--ev-dlg-kb'); lockPage(); }); });
 
   var menu = $('#ev-menu');
   $$('[data-burger]').forEach(function (b) {
@@ -45,7 +62,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrops(); });
 
   var pickDlg = $('[data-pick]'), goDlg = $('[data-go]');
-  var field = $('[data-pick-field]'), val = $('[data-pick-val]'), picked = null;
+  var field = $('[data-pick-field]'), val = $('[data-pick-val]'), picked = null, pickTo = '';
   function setText(sel, text) { var el = $(sel, goDlg); if (el && text != null) el.textContent = text; }
 
   function setNw(sel, text) { var el = $(sel, goDlg); if (!el || text == null) return; el.textContent = '';
@@ -60,8 +77,8 @@
     var form = $('[data-cb-form]', goDlg); if (form) form.removeAttribute('data-error');
     openDlg(goDlg);
   }
-  function openPick() {
-    if (!pickDlg) return;
+  function openPick(to) {
+    if (!pickDlg) return; pickTo = to || '';
     var q = $('[data-pick-q]', pickDlg); if (q) { q.value = ''; filter(''); }
     var soon = $('[data-pick-soon]', pickDlg); if (soon) soon.hidden = true;
     openDlg(pickDlg); if (q && window.matchMedia('(hover: hover)').matches) q.focus();
@@ -90,16 +107,17 @@
     if (val) val.textContent = a.dataset.acc || a.textContent;
     if (field) field.setAttribute('data-picked', '');
     $$('[data-pick-flag]').forEach(function (f) { f.toggleAttribute('data-on', f.getAttribute('data-pick-flag') === a.dataset.flag); });
+    if (pickTo === 'anketa' && a.dataset.href) { location.href = a.dataset.href; return; }
     openGo(a);
   }
   $$('[data-pick-flag]').forEach(function (f) {
     f.addEventListener('click', function () {
       var id = f.getAttribute('data-pick-flag'), a = null;
       $$('[data-pick-list] a', pickDlg).forEach(function (x) { if (!a && x.querySelector('use[href$="#' + id + '"]')) a = x; });
-      if (a) choose(a);
+      if (a) { pickTo = ''; choose(a); }
     });
   });
-  $$('[data-pick-open]').forEach(function (b) { b.addEventListener('click', openPick); });
+  $$('[data-pick-open]').forEach(function (b) { b.addEventListener('click', function () { openPick(b.getAttribute('data-pick-open')); }); });
   $$('[data-pick-go]').forEach(function (b) {
     b.addEventListener('click', function () { var m = b.closest('dialog'); if (m && m !== goDlg) closeDlg(m); if (picked) openGo(picked); else openPick(); });
   });
@@ -261,9 +279,12 @@
   });
   if (leadDlg) {
     var lf = $('[data-lead-form]', leadDlg);
+
+    var nick = function () { var box = $('[data-lead-nick]', leadDlg), on = !!$('[data-lchannel="Telegram"][aria-pressed="true"]', leadDlg); box.hidden = !on; $('input', box).disabled = !on; };
     $$('[data-lchannel]', leadDlg).forEach(function (c) {
-      c.addEventListener('click', function () { $$('[data-lchannel]', leadDlg).forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); });
+      c.addEventListener('click', function () { $$('[data-lchannel]', leadDlg).forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); nick(); });
     });
+    nick();
     if (lf) lf.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!checkForm(lf)) return;
@@ -409,7 +430,7 @@
   var sticky = $('[data-sticky]'), stickySrc = $('[data-sticky-src]'), mcta = $('[data-mcta]');
   var pickBox = $('[data-mcta-hide]'), endBox = $$('[data-mcta-hide]')[1], lastY = window.scrollY, tick = false;
   function onScroll() {
-    tick = false; var y = window.scrollY;
+    tick = false; if (lockY !== null) return; var y = window.scrollY, H = document.documentElement.clientHeight;
     if (sticky && stickySrc) {
       var on = stickySrc.getBoundingClientRect().bottom < 0, form = $('[data-sticky-hide]');
       if (on && form && !form.closest('[hidden]') && tabletDown.matches) { var fr = form.getBoundingClientRect(); if (fr.top < 64 && fr.bottom > 120) on = false; }
@@ -423,7 +444,7 @@
     }
     if (mcta && pickBox) {
       var pr = pickBox.getBoundingClientRect();
-      var show = !(pr.top < window.innerHeight && pr.bottom > 0) && (!endBox || endBox.getBoundingClientRect().top > window.innerHeight) && !document.body.hasAttribute('data-flow');
+      var show = !(pr.top < H && pr.bottom > 0) && (!endBox || endBox.getBoundingClientRect().top > H) && !document.body.hasAttribute('data-flow');
       mcta.toggleAttribute('data-on', show); mcta.inert = !show;
     }
   }
@@ -528,7 +549,7 @@
     function tariff() { return $('input[name="tariff"]:checked', A); }
     function addNow() { var t = tariff(); return t ? Number(t.getAttribute('data-add') || 0) : 0; }
     function urgent() { return addNow() > 0; }
-    function termNow() { var t = tariff(), x = t && t.getAttribute('data-term'); if (x) return x; if (urgent()) return 'без очереди'; return A.getAttribute('data-term-default') || ''; }
+    function termNow() { var t = tariff(); return t && t.getAttribute('data-term') || A.getAttribute('data-term-default') || ''; }
     function tname() { var t = tariff(); return t ? (t.getAttribute('data-tname') || '') : ''; }
     function stepNum(id) { var st = $('[data-step-id="' + id + '"]', A); return st ? Number(st.getAttribute('data-step')) : 0; }
     var total = Number(A.getAttribute('data-steps-total') || 6);
@@ -545,19 +566,17 @@
 
       var vname = purpose === 'tourist' && pname && $('[data-yn="purpose"]', A) ? pname + ', ' + card : card;
       vname = vname.replace(/(\d) (?=[а-яё])/g, '$1\u00a0');
-      var sc = $('[data-sum-card]', A); if (sc) sc.textContent = vname;
-      var st = $('[data-sum-type]', A); if (st) st.textContent = urgent() ? 'Срочное оформление' : 'Обычное оформление';
+      var sc = $('[data-sum-card]', A), st = $('[data-sum-type]', A); if (v && sc) sc.textContent = v.getAttribute('data-kind'); if (v && st) st.textContent = v.getAttribute('data-kind-term');
+      var sn = $('[data-sum-note]', A); if (sn) { if (sn._was == null) sn._was = sn.innerHTML; sn.innerHTML = urgent() ? 'Возьмём в&nbsp;работу в&nbsp;день заявки' : sn._was; }
       var tg = $('[data-sum-tag]', A); if (tg) tg.textContent = vname;
-      var line = $('[data-vf-line]', A); if (line && v) { line.textContent = v.getAttribute('data-line').replace(/&nbsp;/g, ' '); line.hidden = !v.getAttribute('data-line'); }
-      var ex = $('[data-vf-extra]', A), ext = v ? v.getAttribute('data-extra') : '';
-      if (ex) { ex.hidden = !ext; $('[data-vf-extra-text]', A).textContent = ext.replace(/&nbsp;/g, ' '); }
+      $$('[data-vvar]', A).forEach(function (x) { x.toggleAttribute('data-on', !!v && x.getAttribute('data-vvar') === v.value); x.toggleAttribute('data-away', !!v && x.getAttribute('data-purpose') !== v.closest('.ev-vcard').getAttribute('data-purpose') && !!purpose); });
       var lab = $('[data-visa-label]', A); if (lab) lab.textContent = purpose === 'tourist' ? 'Срок визы' : DOC;
       $$('.ev-opt', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
       $$('.ev-vcard', A).forEach(function (o) { o.toggleAttribute('data-on', $('input', o).checked); });
       $$('[data-for-visa]', A).forEach(function (m) { m.hidden = !v || m.getAttribute('data-for-visa').split(',').indexOf(v.value) < 0; });
       $$('.ev-anketa__more input, .ev-anketa__more select, .ev-anketa__more textarea', A).forEach(function (e) { e.disabled = !!e.closest('.ev-anketa__more[hidden]'); });
 
-      var dx = $('#drop-extra', A); if (dx) { dx.hidden = !ext; var t = $('[data-up-title]', dx); if (t) t.textContent = purpose === 'business' ? 'Визитная карточка' : 'Письмо клиники'; var r = $('[data-up-reqs]', dx); if (r) r.textContent = ext.replace(/&nbsp;/g, ' '); }
+      var dx = $('#drop-extra', A), dt = v && v.getAttribute('data-file-title'); if (dx) { dx.hidden = !dt; if (dt) { $('[data-up-title]', dx).textContent = dt; $('[data-up-lead]', dx).textContent = v.getAttribute('data-file-hint'); } }
       var dp = $('#drop-prev', A); if (dp) dp.hidden = val('prev') !== 'yes';
     }
 
@@ -659,7 +678,7 @@
     $$('[data-req]', A).forEach(function (el) {
       var ev = el.type === 'checkbox' ? 'change' : 'input';
       el.addEventListener(ev, function () {
-        if (okField(el)) mark(el, false); else if (el.id === 'pp-other' && why(el)) mark(el, true);
+        if (okField(el)) mark(el, false); else if (why(el)) mark(el, true);
         var dep = { arrival: '#depart', birth: '#pissue' }[el.id]; dep = dep && $(dep, A); if (dep && dep.value && parseDate(el.value)) mark(dep, !okField(dep));
         ready();
       });
@@ -679,8 +698,8 @@
     function checkArrival() {
       var a = parseDate(($('#arrival', A) || {}).value), late = $('#arr-late', A), none = $('#arr-none', A); if (!late) return;
       if (!a || a < today0()) { late.hidden = none.hidden = true; return; }
-      var wd = workDays(today0(), a), left = termDays.work ? wd : Math.round((a - today0()) / 864e5);
-      none.hidden = wd >= 2; late.hidden = !(left <= termDays.max && wd >= 2 && !urgent());
+      var wd = workDays(today0(), a), days = Math.round((a - today0()) / 864e5), left = termDays.work ? wd : days;
+      none.hidden = wd >= 2; late.hidden = !((left <= termDays.max || days <= (termDays.portal || 0)) && wd >= 2 && !urgent());
     }
 
     function checkPassport() {
@@ -746,10 +765,11 @@
       var ex = $('#drop-extra', A);
       if (ex && !ex.hidden) { var et = $('[data-up-title]', ex); docs.push([et ? et.firstChild.textContent.trim() : 'Документ', up('extra', 'Загружено', 'Пришлю позже')]); }
       if (val('prev') === 'yes' && $('#drop-prev', A)) docs.push(['Прошлая виза', $('#drop-prev', A).hasAttribute('data-done') ? 'Фото загружено' : 'Без фото']);
+      var nick = val('channel') === 'Telegram' ? f('tg-nick').replace(/^@+\s*/, '') : '';
       var v = visa(), groups = [
         [DOC, 'visa', [R('Паспорт', val('passport') === 'other' ? 'Другой страны: ' + (f('pp-other') || '—') : 'России', hasYn('passport')), R(DOC, v ? v.getAttribute('data-name').replace(/&nbsp;/g, ' ') : ''),
-                     R('Оформление', tname() + ', ' + termNow(), !!tariff()), R('Итого', $('[data-total]', A).textContent + (v && v.getAttribute('data-price') ? ', всё включено' : ''))]],
-        ['Контакты', 'contacts', [R('Имя', f('cname'), has('cname')), R('Кто оформляет', who, hasYn('who')), R('Телефон', f('phone') ? phoneOut() : '', has('phone')), R('Email', f('email'), has('email')), R('Переписка', val('channel') || 'WhatsApp', hasYn('channel'))]],
+                     R('Оформление', tname() + ', ' + (urgent() ? 'без очереди' : termNow()), !!tariff()), R('Итого', $('[data-total]', A).textContent + (v && v.getAttribute('data-price') ? ', всё включено' : ''))]],
+        ['Контакты', 'contacts', [R('Имя', f('cname'), has('cname')), R('Кто оформляет', who, hasYn('who')), R('Телефон', f('phone') ? phoneOut() : '', has('phone')), R('Email', f('email'), has('email')), R('Переписка', val('channel') || 'WhatsApp', hasYn('channel')), R('Ник в Telegram', '@' + nick, !!nick)]],
         ['Поездка', 'trip', [R('Въезд', date('arrival'), has('arrival'))].concat(f('depart') ? [['Вылет', f('depart')]] : []).concat([R(lbl('port', 'Аэропорт прилёта'), f('port'), has('port')), R('Города', f('cities'), has('cities')),
                      R('Где остановитесь', val('hotel') === 'no' ? 'Пока не знаю — подскажет менеджер' : f('stay'), hasYn('hotel')), R(rl('ref', 'Контакт в стране'), val('ref') === 'yes' ? f('ref-name') + ', ' + f('ref-phone') : 'Уточнит менеджер', hasYn('ref'))])],
         ['О заявителе', 'applicant', [R(val('passport') === 'other' ? 'Удостоверение личности' : 'Внутренний паспорт', f('inner'), has('inner')), R('Адрес', f('addr'), has('addr')), R('Религия', f('religion'), has('religion')), R('Образование', txt('edu') || '—', hasYn('edu')),
@@ -758,7 +778,7 @@
                      R(rl('prev', 'Бывали раньше'), val('prev') === 'yes' ? 'Да' + (has('prev-year') ? ', ' + f('prev-year') : '') : 'Нет', hasYn('prev')), R('Отказы', val('refused') === 'yes' ? 'Да: ' + f('refusal') : 'Нет', hasYn('refused')),
                      R('Страны СААРК за 3 года', val('saarc') === 'yes' ? f('saarc-list') : 'Нет', hasYn('saarc')), R('Страны за 10 лет', f('countries') || 'Не указали — уточнит менеджер', has('countries'))]],
         ['Документы', 'docs', docs]];
-      mark('passport', 'visa', 'tariff', 'cname', 'who', 'phone', 'email', 'channel', 'consent', 'arrival', 'depart', 'port', 'cities', 'hotel', 'ref', 'inner', 'addr', 'religion', 'edu', 'namechg', 'pass2', 'job', 'marital', 'father', 'father-birth', 'mother', 'mother-birth', 'prev', 'refused', 'saarc', 'countries');
+      mark('passport', 'visa', 'tariff', 'cname', 'who', 'phone', 'email', 'channel', 'tg-nick', 'consent', 'arrival', 'depart', 'port', 'cities', 'hotel', 'ref', 'inner', 'addr', 'religion', 'edu', 'namechg', 'pass2', 'job', 'marital', 'father', 'father-birth', 'mother', 'mother-birth', 'prev', 'refused', 'saarc', 'countries');
 
       groups.forEach(function (g) {
         var st = $('[data-step-id="' + g[1] + '"]', A); if (!st) return;
@@ -800,10 +820,11 @@
       if (!quiet) window.scrollTo({ top: n > 1 ? 0 : A.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
       ready(); fitNext(); checkPassport();
     }
+    function show(el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: calmNow() ? 'auto' : 'smooth' }); }
     $$('[data-next]', A).forEach(function (b) {
       b.addEventListener('click', function () {
         var st = steps[cur - 1], bad = stepOk(st, true);
-        if (bad) { bad.focus({ preventScroll: true }); bad.scrollIntoView({ block: 'center', behavior: calmNow() ? 'auto' : 'smooth' }); return; }
+        if (bad) { show(bad); return; }
         go(back6 ? total : cur + 1);
       });
     });
@@ -821,9 +842,9 @@
       $('[data-next-check]', A).textContent = (miss.indexOf('паспорт') < 0 ? 'Сверит данные с\u00a0фото паспорта и\u00a0напишет' : 'Напишет') + ', если что-то нужно поправить.';
       $('[data-next-urgent]', A).hidden = !urgent();
     }
-    var agree = $('[data-agree]', A), send = $('[data-send]', A);
-    if (agree) agree.addEventListener('change', function () { send.disabled = !agree.checked; });
+    var send = $('[data-send]', A);
     if (send) send.addEventListener('click', function () {
+      for (var k = 1; k < total; k++) { var bad = stepOk(steps[k - 1], true); if (bad) { back6 = true; go(k); show(bad); return; } }
       var num = 'EV-' + String(Math.floor(100000 + Math.random() * 900000)); $('[data-order-num]', A).textContent = num;
       var ch = val('channel') || 'WhatsApp', ph = ($('#phone', A) || {}).value || '', em = ($('#email', A) || {}).value || '';
       $('[data-stay-touch]', A).textContent = 'Менеджер напишет в ' + ch + ', позвонит на ' + (ph ? phoneOut() : 'ваш телефон') + ' или ответит на почту ' + em + ', если нужно что-то уточнить.';
@@ -845,7 +866,7 @@
         if ((x = $('.ev-upload__sample', u))) x.hidden = false; if ((x = $('[data-up-replace]', u))) x.hidden = true; if ((x = $('[data-up-cap]', u))) x.hidden = false;
         if ((x = $('[data-up-pick]', u))) x.hidden = false; if ((x = $('[data-up-badge]', u))) x.textContent = 'Образец'; if ((x = $('[data-up-input]', u))) x.value = ''; if (u._sync) u._sync();
       });
-      if (agree) { agree.checked = false; send.disabled = true; } go(1);
+      go(1);
     });
     var rs = $('[data-restart]', A); if (rs) rs.addEventListener('click', function () { go(1); });
 
@@ -900,7 +921,8 @@
       if (/birth/.test(id)) return { min: '', max: t, y0: y - 100, y1: y };
       if (/issue/.test(id)) return { min: '', max: t, y0: y - 20, y1: y };
       if (/exp/.test(id)) return { min: t, max: '', y0: y, y1: y + 15 };
-      return { min: t, max: '', y0: y, y1: y + 2 };
+      var a = id === 'depart' && toIso(($('#arrival') || {}).value); if (a && a > t) t = a;
+      return { min: t, max: '', y0: +t.slice(0, 4), y1: y + 2 };
     }
     function set(inp, v) { inp.value = toText(v); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
     function render() {
@@ -926,7 +948,7 @@
     }
     function open(inp) {
       cur = inp; lim = limits(inp);
-      var v = toIso(inp.value), d = new Date();
+      var v = toIso(inp.value), d = new Date(); if (inp.id === 'depart' && (!v || v < lim.min)) v = lim.min;
       view = v ? { y: +v.slice(0, 4), m: +v.slice(5, 7) - 1 } : { y: /birth/.test(inp.id || '') ? d.getFullYear() - 30 : d.getFullYear(), m: d.getMonth() };
       view.y = Math.min(lim.y1, Math.max(lim.y0, view.y));
       pop.hidden = false; render(); place();
@@ -937,8 +959,8 @@
       if (y < lim.y0 || y > lim.y1) return; view = { y: y, m: m }; render();
     }
     btns.forEach(function (b) {
-      var inp = $('input[data-date-mask]', b.closest('.ev-field')), nat = $('[data-dp-native]', b), l = limits(inp);
-      if (nat) { if (l.min) nat.min = l.min; if (l.max) nat.max = l.max;
+      var inp = $('input[data-date-mask]', b.closest('.ev-field')), nat = $('[data-dp-native]', b), arr = inp.id === 'depart' && $('#arrival');
+      if (nat) { var edge = function () { var l = limits(inp); nat.min = l.min; nat.max = l.max; }; edge(); if (arr) arr.addEventListener('input', edge);
         nat.addEventListener('change', function () { set(inp, nat.value); });
         inp.addEventListener('input', function () { nat.value = toIso(inp.value); }); }
       b.addEventListener('click', function (e) { if (!fine.matches) return; e.preventDefault(); e.stopPropagation(); if (cur === inp) close(); else open(inp); });
@@ -961,7 +983,7 @@
     function apply() {
       var v = norm(q ? q.value : '');
       $$('[data-cat-item]', cat).forEach(function (li) {
-        li.hidden = !((region === 'all' || li.getAttribute('data-region') === region) &&
+        li.hidden = !((region === 'all' || li.getAttribute('data-region').split(' ').indexOf(region) >= 0) &&
           (!v || li.getAttribute('data-q').split('|').some(function (w) { return norm(w).indexOf(v) >= 0; })));
       });
     }
