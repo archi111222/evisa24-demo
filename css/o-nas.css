@@ -13,6 +13,7 @@
 
 @media (max-width: 992px) {
   .ev-onas-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-onas-story__map { height: var(--ev-onas-map-min); }
   .ev-onas-story { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 767px) {

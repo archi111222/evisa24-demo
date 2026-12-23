@@ -622,6 +622,7 @@
         if (a && d < a) return 'Вылет раньше въезда\u00a0— проверьте даты';
         if (d < today0()) return 'Эта дата уже прошла\u00a0— проверьте день и\u00a0год';
       }
+      if (/^abroad_(from|to)$/.test(el.id) && (d = parseDate(v.trim())) && d > today0()) return 'Эта дата ещё не\u00a0наступила\u00a0— проверьте день и\u00a0год';
       if ((el.id === 'birth' || el.id === 'pissue' || el.id === 'p2issue') && (d = parseDate(v.trim()))) {
         if (d > today0()) return 'Эта дата ещё не\u00a0наступила\u00a0— проверьте день и\u00a0год';
         var born = el.id !== 'birth' && parseDate(($('#birth', A) || {}).value);
@@ -918,7 +919,7 @@
     function limits(inp) {
       var y = new Date().getFullYear(), id = inp.id || '', t = today();
       if (/birth/.test(id)) return { min: '', max: t, y0: y - 100, y1: y };
-      if (/issue/.test(id)) return { min: '', max: t, y0: y - 20, y1: y };
+      if (/issue|abroad/.test(id)) return { min: '', max: t, y0: y - 20, y1: y };
       if (/exp/.test(id)) return { min: t, max: '', y0: y, y1: y + 15 };
       var a = id === 'depart' && toIso(($('#arrival') || {}).value); if (a && a > t) t = a;
       return { min: t, max: '', y0: +t.slice(0, 4), y1: y + 2 };
