@@ -10,12 +10,11 @@
     if (on === (lockY !== null)) return;
     if (on) {
       var bar = window.innerWidth > root.clientWidth; lockY = window.scrollY;
-      root.style.scrollbarGutter = bar ? 'stable' : ''; root.style.overflow = 'hidden';
+      root.style.height = root.scrollHeight + 'px'; root.style.scrollbarGutter = bar ? 'stable' : ''; root.style.overflow = 'hidden';
       st.position = 'fixed'; st.top = -lockY + 'px'; st.left = '0'; st.width = '100%';
-      window.scrollTo(0, 0);
     } else {
       var y = lockY; lockY = null;
-      st.position = st.top = st.left = st.width = ''; root.style.scrollbarGutter = root.style.overflow = '';
+      st.position = st.top = st.left = st.width = ''; root.style.height = root.style.scrollbarGutter = root.style.overflow = '';
       root.style.scrollBehavior = 'auto'; window.scrollTo(0, y); root.style.scrollBehavior = '';
     }
   }
