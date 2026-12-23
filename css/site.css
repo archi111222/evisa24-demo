@@ -1261,6 +1261,7 @@
 }
 
 .ev-icard__more { display: inline-flex; align-items: center; gap: var(--ev-space-xs); margin-top: var(--ev-space-2xs); color: var(--ev-color-text); font-size: var(--ev-text-small-size); font-weight: var(--ev-font-weight-bold); text-decoration: none; transition: color var(--ev-duration-base) var(--ev-ease); }
+.ev-icard__more .ev-more__chev { width: var(--ev-icon-s); height: var(--ev-icon-s); }
 @media (hover: hover) {
   .ev-icard__more:hover { color: var(--ev-color-link); }
 }

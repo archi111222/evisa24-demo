@@ -666,9 +666,12 @@
     }
     function ready() { var s = steps[cur - 1], n = s && $('[data-next]', s); if (n) n.toggleAttribute('data-inactive', !!stepOk(s, false)); }
 
+    var phoneW = window.matchMedia('(max-width: 767px)');
+    function backLbl() { return phoneW.matches ? 'К\u00a0проверке' : 'Вернуться к\u00a0проверке'; }
     function fitNext() {
       $$('[data-next]', A).forEach(function (b) {
         var l = $('.ev-anketa__next-lbl', b); if (!l || !b.offsetParent) return;
+        if (back6 && cur < total) l.textContent = backLbl();
         b.removeAttribute('data-short'); b.removeAttribute('data-tight');
         if (l.scrollWidth > l.clientWidth + 1) b.setAttribute('data-short', '');
         if (l.scrollWidth > l.clientWidth + 1) b.setAttribute('data-tight', '');
@@ -815,7 +818,7 @@
       var s = $('[data-sum-step]', A); if (s) s.textContent = n <= total ? 'Шаг ' + n + ' из ' + total + ' · ' + name : '';
       var nx = $('[data-next]', steps[n - 1]); if (nx && n < total) {
         var nl = $('.ev-anketa__next-lbl', nx); if (nl._was == null) nl._was = nl.innerHTML;
-        if (back6) nl.textContent = 'Вернуться к проверке'; else nl.innerHTML = nl._was;
+        if (back6) nl.textContent = backLbl(); else nl.innerHTML = nl._was;
       }
       if (!quiet) window.scrollTo({ top: n > 1 ? 0 : A.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
       ready(); fitNext(); checkPassport();
