@@ -604,7 +604,6 @@
       date: function (v) { return !!parseDate(v.trim()); },
       'date-opt': function (v) { return !v.trim() || !!parseDate(v.trim()); },
       latin: function (v) { return /^[A-Za-z][A-Za-z\s'’ʼ-]*$/.test(v.trim()); },
-      latin_num: function (v) { return /^[A-Za-z0-9][A-Za-z0-9\s.-]+$/.test(v.trim()); },
       consent: function (v, el) { return el.checked; }
     };
 
@@ -880,7 +879,7 @@
         var kz = val('passport') === 'other';
         var vals = { arrival: p2(arr.getDate()) + '.' + p2(arr.getMonth() + 1) + '.' + arr.getFullYear(), phone: '(900) 000-00-00', email: 'anna@mail.ru', cname: 'Анна',
           inner: kz ? '900101300123' : '4510 123456', addr: 'Москва, ул. Лесная, д. 5, кв. 12', jobtitle: 'Бухгалтер', company: 'ООО «Ромашка», Москва',
-          religion: 'Христианство', surname: 'IVANOVA', given: 'ANNA', birth: '12.04.1990', pnum: '75 1234567', pplace: 'MVD 77001', pissue: '15.03.2022', pexp: '15.03.2032',
+          religion: 'Христианство', surname: 'IVANOVA', given: 'ANNA', birth: '12.04.1990', pnum: '75 1234567', pplace: 'МВД 77001', pissue: '15.03.2022', pexp: '15.03.2032',
           father: 'Иванов Сергей', 'father-birth': 'Тула, Россия', mother: 'Иванова Ольга', 'mother-birth': 'Тула, Россия',
           port: 'Гоа', cities: 'Гоа, Дели', stay: 'Hotel Imperial, New Delhi', countries: 'Турция, ОАЭ, Таиланд' };
         for (var dk in demo) if (Object.prototype.hasOwnProperty.call(demo, dk)) vals[dk] = demo[dk];
