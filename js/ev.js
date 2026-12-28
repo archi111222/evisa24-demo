@@ -4,6 +4,15 @@
   function calmNow() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  function railGo(list, step, dir) {
+    if (!step) return;
+    var max = Math.max(0, list.scrollWidth - list.clientWidth), from = list._goal == null ? list.scrollLeft : list._goal;
+    var i = dir > 0 ? Math.floor(from / step + 0.1) + 1 : Math.ceil(from / step - 0.1) - 1;
+    list._goal = Math.max(0, Math.min(max, i * step));
+    list.scrollTo({ left: list._goal, behavior: calmNow() ? 'auto' : 'smooth' });
+    clearTimeout(list._goalT); list._goalT = setTimeout(function () { list._goal = null; }, 600);
+  }
+
   var lockY = null;
   function lockPage() {
     var root = document.documentElement, st = document.body.style, on = !!$('dialog[open]');
@@ -25,7 +34,13 @@
     d.style.setProperty('--ev-dlg-kb', (kb > 100 ? kb : 0) + 'px');
     var a = document.activeElement; if (kb > 100 && d.contains(a) && a.matches('input, select, textarea') && a.getBoundingClientRect().bottom > v.offsetTop + v.height) a.scrollIntoView({ block: 'center' });
   });
-  function openDlg(d) { if (!d) return; if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); lockPage(); }
+
+  function openDlg(d) {
+    if (!d) return;
+    if (!d.showModal) d.setAttribute('open', '');
+    else if (!d.open) { d.showModal(); if (!window.matchMedia('(hover: hover)').matches) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); } }
+    lockPage();
+  }
   function closeDlg(d) { if (!d) return; if (d.close) d.close(); else d.removeAttribute('open'); lockPage(); }
   $$('[data-dialog-open]').forEach(function (b) { b.addEventListener('click', function () { openDlg(document.getElementById(b.getAttribute('data-dialog-open'))); }); });
   $$('[data-dialog-close]').forEach(function (b) { b.addEventListener('click', function () { closeDlg(b.closest('dialog')); }); });
@@ -351,7 +366,7 @@
       b.addEventListener('click', function () {
         var li = $$('li', list).filter(function (x) { return !x.hidden; })[0]; if (!li) return;
         var step = li.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0);
-        list.scrollBy({ left: step * Number(b.getAttribute('data-rev-step')), behavior: 'smooth' });
+        railGo(list, step, Number(b.getAttribute('data-rev-step')));
       });
     });
   });
@@ -532,7 +547,7 @@
     }
     list.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true }); window.addEventListener('resize', upd); upd();
     $$('[data-need-step]', sec).forEach(function (b) {
-      b.addEventListener('click', function () { list.scrollBy({ left: step() * Number(b.getAttribute('data-need-step')), behavior: calmNow() ? 'auto' : 'smooth' }); });
+      b.addEventListener('click', function () { railGo(list, step(), Number(b.getAttribute('data-need-step'))); });
     });
   });
 
@@ -1007,20 +1022,6 @@
       });
     });
   });
-
-  (function () {
-    var boxes = $$('[data-ymap]'); if (!boxes.length) return;
-    function mount(b) {
-      if (b.querySelector('iframe')) return;
-      var ll = b.getAttribute('data-ymap'), f = document.createElement('iframe');
-      f.className = 'ev-offices__frame'; f.title = b.getAttribute('data-ymap-t') || 'Офис на Яндекс Картах'; f.setAttribute('allowfullscreen', ''); f.loading = 'lazy';
-      f.src = 'https://yandex.ru/map-widget/v1/?ll=' + encodeURIComponent(ll) + '&z=16&pt=' + encodeURIComponent(ll + ',pm2rdm');
-      b.appendChild(f);
-    }
-    if (!('IntersectionObserver' in window)) { boxes.forEach(mount); return; }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { mount(e.target); io.unobserve(e.target); } }); }, { rootMargin: '300px' });
-    boxes.forEach(function (b) { io.observe(b); });
-  })();
 
   $$('[data-otz]').forEach(function (bar) {
     $$('[data-otz-f]', bar).forEach(function (b) {

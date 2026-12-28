@@ -11,7 +11,7 @@
 .ev-garantii-card__ok { display: grid; place-items: center; width: var(--ev-garantii-ok); height: var(--ev-garantii-ok); margin-left: auto; flex: none; border-radius: var(--ev-radius-round); background: var(--ev-garantii-ok-bg); color: var(--ev-garantii-ok-ink); }
 .ev-garantii-card__ok-svg { width: var(--ev-icon-s); height: var(--ev-icon-s); fill: none; stroke: currentColor; }
 
-.ev-garantii-yn__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ev-space-md); }
+.ev-garantii-yn__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ev-space-md); }
 .ev-garantii-yn { padding: var(--ev-space-3xl); }
 .ev-garantii-yn__list { display: grid; gap: var(--ev-space-md-plus); margin: var(--ev-space-sm) 0 0; padding: 0; list-style: none; }
 .ev-garantii-yn__li { display: grid; grid-template-columns: var(--ev-garantii-yn-ico) minmax(0, 1fr); align-items: start; gap: var(--ev-space-md); font-size: var(--ev-text-body-s-size); line-height: var(--ev-garantii-yn-leading); }

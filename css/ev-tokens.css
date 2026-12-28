@@ -971,10 +971,8 @@
   --ev-offices-dt: 13px;
   --ev-offices-dd: 15px;
   --ev-offices-map-bg: radial-gradient(70% 90% at 80% 10%, rgba(110, 79, 246, 0.16) 0%, rgba(110, 79, 246, 0) 70%), linear-gradient(160deg, #ECEAF6 0%, #E4E0F4 100%);
-  --ev-offices-map-ink: #8F8BA3;
-  --ev-offices-map-font: 14px;
-  --ev-offices-map-ico: 32px;
-  --ev-offices-map-h: 200px;
+  --ev-offices-map-ratio: 400 / 260;
+  --ev-offices-map-c-font: 10px;
 }
 @media (max-width: 992px) {
   :root { --ev-offices-pad: var(--ev-space-2xl); --ev-offices-dl-gap: var(--ev-space-md-plus); --ev-offices-req-gap: var(--ev-space-2xl); }
@@ -1097,8 +1095,6 @@
 @media (max-width: 767px) {
   :root { --ev-pt-actions-top: var(--ev-space-2xl); }
 }
-
-:root { --ev-doc-bar: #E9E7F2; --ev-doc-li-pad: 5px; }
 
 :root {
   --ev-404-min: 560px;
