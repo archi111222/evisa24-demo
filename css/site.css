@@ -706,7 +706,9 @@
 
 .ev-sticky__cta { margin-left: var(--ev-space-lg); }
 
-.ev-sticky .ev-header__nav { margin-left: var(--ev-space-7xl); margin-right: auto; }
+.ev-sticky .ev-header__nav { margin-left: var(--ev-sticky-nav-gap); margin-right: auto; white-space: nowrap; }
+
+.ev-sticky .ev-msg { flex-wrap: nowrap; }
 
 .ev-sticky .ev-header__top-right { gap: var(--ev-space-xl); }
 

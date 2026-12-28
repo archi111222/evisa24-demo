@@ -436,6 +436,7 @@
   --ev-sticky-fade-out: 0.4s;
   --ev-sticky-fade-in: 0.3s;
   --ev-sticky-line: #E4E2EC;
+  --ev-sticky-nav-gap: clamp(20px, calc(100vw - 992px), 72px);
   --ev-reveal-shift: 28px;
   --ev-reveal-fade: 0.8s;
   --ev-reveal-move: 0.9s;
